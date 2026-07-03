@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - AnnaJyoti | Roshni failao, Seva karo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><ellipse cx='18' cy='26' rx='14' ry='5' fill='%23E8A040'/><ellipse cx='18' cy='24' rx='12' ry='4' fill='%23F5B84A'/><path d='M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z' fill='%23E8780A'/></svg>">
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .how-it-hero {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: var(--space-3xl) 0;
+            text-align: center;
+        }
+        .how-it-hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: var(--space-md);
+        }
+        .role-section {
+            padding: var(--space-2xl) 0;
+        }
+        .role-section:nth-child(even) {
+            background: var(--primary-50);
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-xl);
+            margin: var(--space-2xl) 0;
+        }
+        .step-card {
+            text-align: center;
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl) var(--space-xl);
+            border: 1px solid var(--gray-100);
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .step-number-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-lg);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        .step-card h3 {
+            margin-bottom: var(--space-sm);
+            font-size: 1.15rem;
+        }
+        .step-card p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        .step-connector {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: -30px;
+            font-size: 1.5rem;
+            color: var(--primary-500);
+        }
+        .faq-teaser {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            border: 1px solid var(--gray-100);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .faq-teaser-item {
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        .faq-teaser-item:last-child {
+            border-bottom: none;
+        }
+        .faq-teaser-item a {
+            font-weight: 600;
+            color: var(--primary-700);
+        }
+        .cta-section {
+            text-align: center;
+            padding: var(--space-2xl);
+            background: var(--dark);
+            color: white;
+            border-radius: var(--radius-xl);
+            margin: var(--space-2xl) 0;
+        }
+        .cta-section h2 {
+            color: white;
+            margin-bottom: var(--space-lg);
+        }
+        .role-tabs {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-2xl);
+        }
+        .role-tab {
+            padding: 0.75rem 2rem;
+            border: 2px solid var(--gray-100);
+            border-radius: var(--radius-full);
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+            font-family: var(--font-heading);
+        }
+        .role-tab:hover {
+            border-color: var(--primary-500);
+        }
+        .role-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .role-content {
+            display: none;
+        }
+        .role-content.active {
+            display: block;
+        }
+        @media (max-width: 960px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .how-it-hero h1 {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 640px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            .role-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="./index.html" class="navbar-brand">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                    <ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/>
+                    <ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/>
+                    <path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/>
+                </svg>
+                <span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./donate-food.html">Donate</a></li>
+                <li><a href="./ngos.html">NGOs</a></li>
+                <li><a href="./stories.html">Stories</a></li>
+                <li><a href="./impact.html">Impact</a></li>
+                <li><a href="./about.html">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="./login.html" class="btn btn-outline btn-sm" id="nav-login-btn">Login</a>
+                <a href="./register.html" class="btn btn-primary btn-sm" id="nav-register-btn">Register</a>
+            </div>
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="mobile-nav">
+        <a href="./index.html">Home</a>
+        <a href="./donate-food.html">Donate Food</a>
+        <a href="./ngos.html">NGOs</a>
+        <a href="./how-it-works.html">How It Works</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="how-it-hero">
+        <div class="container">
+            <h1>How AnnaJyoti Works</h1>
+            <p style="color:rgba(255,255,255,0.85);font-size:1.1rem;max-width:600px;margin:0 auto;">
+                A simple 4-step process for donors, NGOs, and volunteers to create impact together.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Role Tabs -->
+        <div class="role-tabs" style="margin-top:var(--space-2xl);">
+            <button class="role-tab active" data-role="donors">For Donors</button>
+            <button class="role-tab" data-role="ngos">For NGOs</button>
+            <button class="role-tab" data-role="volunteers">For Volunteers</button>
+        </div>
+
+        <!-- Donors Content -->
+        <div class="role-content active" id="content-donors">
+            <div class="role-section">
+                <h2 style="text-align:center;margin-bottom:var(--space-2xl);">Donate in 4 Easy Steps</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--primary);">1</div>
+                        <h3>Create Account</h3>
+                        <p>Sign up in 2 minutes with your email or Google account. No verification wait time for donors.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--primary-700);">2</div>
+                        <h3>Post Donation</h3>
+                        <p>Share details about your surplus food or items. Add photos, quantity, and pickup address.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--primary-500);">3</div>
+                        <h3>NGO Claims</h3>
+                        <p>A verified NGO near you claims your donation, usually within 15-30 minutes for food.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--saffron);">4</div>
+                        <h3>Volunteer Pickup</h3>
+                        <p>A volunteer picks up the donation and delivers it to the NGO. Track in real-time!</p>
+                    </div>
+                </div>
+                <div style="text-align:center;margin-top:var(--space-xl);">
+                    <a href="./donate-food.html" class="btn btn-primary btn-lg">Start Donating</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- NGOs Content -->
+        <div class="role-content" id="content-ngos">
+            <div class="role-section">
+                <h2 style="text-align:center;margin-bottom:var(--space-2xl);">Receive Donations in 4 Steps</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--primary);">1</div>
+                        <h3>Register NGO</h3>
+                        <p>Submit your NGO details and documents. Our team verifies within 2-3 business days.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--primary-700);">2</div>
+                        <h3>Browse Donations</h3>
+                        <p>See available donations in your city. Filter by food, clothes, books, and more.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--primary-500);">3</div>
+                        <h3>Claim Instantly</h3>
+                        <p>One-click claim on donations your NGO can distribute. First-come, first-served.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--saffron);">4</div>
+                        <h3>Receive & Distribute</h3>
+                        <p>Volunteer delivers to your location. Distribute to beneficiaries and update status.</p>
+                    </div>
+                </div>
+                <div style="text-align:center;margin-top:var(--space-xl);">
+                    <a href="./ngo-register.html" class="btn btn-primary btn-lg">Register Your NGO</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Volunteers Content -->
+        <div class="role-content" id="content-volunteers">
+            <div class="role-section">
+                <h2 style="text-align:center;margin-bottom:var(--space-2xl);">Volunteer in 4 Steps</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--primary);">1</div>
+                        <h3>Sign Up</h3>
+                        <p>Register as a volunteer with your details, city, and vehicle information.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--primary-700);">2</div>
+                        <h3>Get Notified</h3>
+                        <p>Receive pickup requests near your location when donations are ready for collection.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--primary-500);">3</div>
+                        <h3>Pick Up & Deliver</h3>
+                        <p>Collect from donor, deliver to NGO. Most trips are 3-8 km within your city.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number-circle" style="background:var(--saffron);">4</div>
+                        <h3>Earn Rewards</h3>
+                        <p>Earn points, badges, and certificates. Climb the leaderboard and get recognized!</p>
+                    </div>
+                </div>
+                <div style="text-align:center;margin-top:var(--space-xl);">
+                    <a href="./volunteer.html" class="btn btn-primary btn-lg">Become a Volunteer</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Teaser -->
+        <div class="section">
+            <h2 style="text-align:center;margin-bottom:var(--space-xl);">Frequently Asked Questions</h2>
+            <div class="faq-teaser">
+                <div class="faq-teaser-item">
+                    <a href="./faq.html#donors">Is there any cost to donate? →</a>
+                    <p style="color:var(--gray-500);font-size:0.9rem;margin-bottom:0;">No, AnnaJyoti is completely free for donors, NGOs, and volunteers.</p>
+                </div>
+                <div class="faq-teaser-item">
+                    <a href="./faq.html#ngos">How long does NGO verification take? →</a>
+                    <p style="color:var(--gray-500);font-size:0.9rem;margin-bottom:0;">Typically 2-3 business days after document submission.</p>
+                </div>
+                <div class="faq-teaser-item">
+                    <a href="./faq.html#volunteers">Do volunteers get paid? →</a>
+                    <p style="color:var(--gray-500);font-size:0.9rem;margin-bottom:0;">Volunteering is unpaid service, but volunteers earn points and certificates.</p>
+                </div>
+                <div style="text-align:center;margin-top:var(--space-lg);">
+                    <a href="./faq.html" class="btn btn-outline btn-sm">View All FAQs</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h2>Ready to Make a Difference?</h2>
+            <p style="color:rgba(255,255,255,0.8);margin-bottom:var(--space-xl);">Join thousands of Indians fighting hunger and waste together.</p>
+            <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;">
+                <a href="./register.html" class="btn btn-white btn-lg">Join as Donor</a>
+                <a href="./ngo-register.html" class="btn btn-amber btn-lg">Register NGO</a>
+                <a href="./volunteer.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.5);color:white;">Become Volunteer</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;">
+                        <span style="font-family:var(--font-heading);font-size:1.25rem;font-weight:800;color:white;">
+                            <span style="color:#52B788;">Anna</span><span style="color:#E8A040;">Jyoti</span>
+                        </span>
+                    </div>
+                    <p>Connecting donors with verified NGOs across India.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="./about.html">About Us</a>
+                    <a href="./how-it-works.html">How It Works</a>
+                    <a href="./impact.html">Our Impact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Involved</h4>
+                    <a href="./donate-food.html">Donate Food</a>
+                    <a href="./donate-items.html">Donate Items</a>
+                    <a href="./volunteer.html">Volunteer</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="./contact.html">Contact Us</a>
+                    <a href="./faq.html">FAQ</a>
+                    <a href="./privacy.html">Privacy Policy</a>
+                    <a href="./terms.html">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AnnaJyoti. All rights reserved. Made with ❤️ in India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var roleTabs = document.querySelectorAll('.role-tab');
+            var roleContents = document.querySelectorAll('.role-content');
+
+            roleTabs.forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    var role = this.dataset.role;
+
+                    roleTabs.forEach(function(t) {
+                        t.classList.remove('active');
+                    });
+                    this.classList.add('active');
+
+                    roleContents.forEach(function(content) {
+                        content.classList.remove('active');
+                    });
+
+                    var targetContent = document.getElementById('content-' + role);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AnnaJyoti - Connect food & item donors with verified NGOs across India. Zero waste. Zero hunger. Technology in service of humanity.">
+    <meta name="theme-color" content="#1A3A2A">
+    <title>AnnaJyoti - Roshni failao, Seva karo | Food & Item Donation Platform</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><ellipse cx='18' cy='26' rx='14' ry='5' fill='%23E8A040'/><ellipse cx='18' cy='24' rx='12' ry='4' fill='%23F5B84A'/><path d='M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z' fill='%23E8780A'/><path d='M18 11 C16 15 15 18 16 22 C17 24 18 26 18 26 C18 26 19 24 20 22 C21 18 20 15 18 11Z' fill='%23FAC030'/><path d='M18 13 C17 16 17 19 17.5 22 C17.8 24 18 25 18 25 C18 25 18.2 24 18.5 22 C19 19 19 16 18 13Z' fill='%23FFF0A0'/><g transform='translate(6,16) rotate(-25)'><line x1='0' y1='0' x2='0' y2='12' stroke='%238FAE60' stroke-width='1.5'/><ellipse cx='-2' cy='4' rx='2' ry='4' fill='%23A8C470' transform='rotate(-15)'/><ellipse cx='2' cy='8' rx='2' ry='4' fill='%238FAE60' transform='rotate(15)'/></g><g transform='translate(30,16) rotate(25)'><line x1='0' y1='0' x2='0' y2='12' stroke='%238FAE60' stroke-width='1.5'/><ellipse cx='2' cy='4' rx='2' ry='4' fill='%23A8C470' transform='rotate(15)'/><ellipse cx='-2' cy='8' rx='2' ry='4' fill='%238FAE60' transform='rotate(-15)'/></g></svg>">
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="./index.html" class="navbar-brand">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                    <ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/>
+                    <ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/>
+                    <path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/>
+                    <path d="M18 11 C16 15 15 18 16 22 C17 24 18 26 18 26 C18 26 19 24 20 22 C21 18 20 15 18 11Z" fill="#FAC030"/>
+                    <path d="M18 13 C17 16 17 19 17.5 22 C17.8 24 18 25 18 25 C18 25 18.2 24 18.5 22 C19 19 19 16 18 13Z" fill="#FFF0A0"/>
+                    <g transform="translate(6,16) rotate(-25)">
+                        <line x1="0" y1="0" x2="0" y2="12" stroke="#8FAE60" stroke-width="1.5"/>
+                        <ellipse cx="-2" cy="4" rx="2" ry="4" fill="#A8C470" transform="rotate(-15)"/>
+                        <ellipse cx="2" cy="8" rx="2" ry="4" fill="#8FAE60" transform="rotate(15)"/>
+                    </g>
+                    <g transform="translate(30,16) rotate(25)">
+                        <line x1="0" y1="0" x2="0" y2="12" stroke="#8FAE60" stroke-width="1.5"/>
+                        <ellipse cx="2" cy="4" rx="2" ry="4" fill="#A8C470" transform="rotate(15)"/>
+                        <ellipse cx="-2" cy="8" rx="2" ry="4" fill="#8FAE60" transform="rotate(-15)"/>
+                    </g>
+                </svg>
+                <span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="./index.html" class="active">Home</a></li>
+                <li><a href="./donate-food.html">Donate</a></li>
+                <li><a href="./ngos.html">NGOs</a></li>
+                <li><a href="./stories.html">Stories</a></li>
+                <li><a href="./impact.html">Impact</a></li>
+                <li><a href="./about.html">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="./login.html" class="btn btn-outline btn-sm" id="nav-login-btn">Login</a>
+                <a href="./register.html" class="btn btn-primary btn-sm" id="nav-register-btn">Register</a>
+                
+                <div class="user-menu" id="user-menu" style="display:none;">
+                    <div class="avatar avatar-btn" id="user-avatar" style="cursor:pointer;">U</div>
+                    <div class="dropdown">
+                        <div style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--gray-100);">
+                            <strong id="user-name">User</strong>
+                        </div>
+                        <a href="./donor-dashboard.html" id="dashboard-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                        <a href="./donor-dashboard.html#settings"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr style="margin: 0.5rem 0; border-color: var(--gray-100);">
+                        <button id="nav-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                    </div>
+                </div>
+
+                <button class="mobile-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav">
+        <a href="./index.html" class="active">Home</a>
+        <a href="./donate-food.html">Donate Food</a>
+        <a href="./donate-items.html">Donate Items</a>
+        <a href="./ngos.html">NGOs</a>
+        <a href="./stories.html">Stories</a>
+        <a href="./impact.html">Impact</a>
+        <a href="./leaderboard.html">Leaderboard</a>
+        <a href="./about.html">About</a>
+        <a href="./how-it-works.html">How It Works</a>
+        <a href="./volunteer.html">Volunteer</a>
+        <a href="./contact.html">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Roshni failao,<br>Seva karo</h1>
+                <p>Connect with verified NGOs across India. Donate surplus food, clothes, books, and more. Together we can create a hunger-free India.</p>
+                <div class="hero-buttons">
+                    <a href="./donate-food.html" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-bowl-food"></i> Donate Food
+                    </a>
+                    <a href="./donate-items.html" class="btn btn-outline btn-lg">
+                        <i class="fa-solid fa-box"></i> Donate Items
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Stats -->
+    <section class="impact-strip">
+        <div class="container">
+            <div class="stats-grid" id="live-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="stat-meals">12,847</div>
+                    <div class="stat-label">Meals Saved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat-ngos">156</div>
+                    <div class="stat-label">Verified NGOs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat-volunteers">2,340</div>
+                    <div class="stat-label">Active Volunteers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat-cities">48</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Categories -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Would You Like to Donate?</h2>
+                <p>Every contribution, big or small, makes a difference in someone's life</p>
+            </div>
+            <div class="categories-grid">
+                <a href="./donate-food.html" class="category-card">
+                    <i class="fa-solid fa-bowl-rice"></i>
+                    <h3>Food</h3>
+                    <p style="font-size:0.85rem; color:var(--gray-500);">Home cooked, restaurant, events</p>
+                </a>
+                <a href="./donate-items.html?category=clothes" class="category-card">
+                    <i class="fa-solid fa-shirt"></i>
+                    <h3>Clothes</h3>
+                    <p style="font-size:0.85rem; color:var(--gray-500);">New & gently used clothing</p>
+                </a>
+                <a href="./donate-items.html?category=books" class="category-card">
+                    <i class="fa-solid fa-book"></i>
+                    <h3>Books</h3>
+                    <p style="font-size:0.85rem; color:var(--gray-500);">Educational & storybooks</p>
+                </a>
+                <a href="./donate-items.html?category=furniture" class="category-card">
+                    <i class="fa-solid fa-couch"></i>
+                    <h3>Furniture</h3>
+                    <p style="font-size:0.85rem; color:var(--gray-500);">Tables, chairs, beds, etc.</p>
+                </a>
+                <a href="./donate-items.html?category=electronics" class="category-card">
+                    <i class="fa-solid fa-laptop"></i>
+                    <h3>Electronics</h3>
+                    <p style="font-size:0.85rem; color:var(--gray-500);">Phones, laptops, appliances</p>
+                </a>
+                <a href="./donate-items.html?category=hostel_items" class="category-card">
+                    <i class="fa-solid fa-bed"></i>
+                    <h3>Hostel Items</h3>
+                    <p style="font-size:0.85rem; color:var(--gray-500);">Graduating student items</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" style="background: var(--primary-50);">
+        <div class="container">
+            <div class="section-header">
+                <h2>How AnnaJyoti Works</h2>
+                <p>Simple 4-step process to make a difference</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-xl);">
+                <div class="card" style="text-align: center; padding: var(--space-xl);">
+                    <div style="width: 60px; height: 60px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: 1.5rem; color: var(--primary);">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>1. Post Donation</h3>
+                    <p style="color: var(--gray-500);">Share details about surplus food or items you want to donate. Add photos and pickup address.</p>
+                </div>
+                <div class="card" style="text-align: center; padding: var(--space-xl);">
+                    <div style="width: 60px; height: 60px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: 1.5rem; color: var(--primary);">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h3>2. NGO Claims</h3>
+                    <p style="color: var(--gray-500);">Verified NGOs in your area instantly see and claim your donation for their beneficiaries.</p>
+                </div>
+                <div class="card" style="text-align: center; padding: var(--space-xl);">
+                    <div style="width: 60px; height: 60px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: 1.5rem; color: var(--primary);">
+                        <i class="fa-solid fa-truck"></i>
+                    </div>
+                    <h3>3. Volunteer Pickup</h3>
+                    <p style="color: var(--gray-500);">Our network of volunteers picks up the donation and delivers it to the NGO.</p>
+                </div>
+                <div class="card" style="text-align: center; padding: var(--space-xl);">
+                    <div style="width: 60px; height: 60px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: 1.5rem; color: var(--primary);">
+                        <i class="fa-solid fa-face-smile"></i>
+                    </div>
+                    <h3>4. Impact Created</h3>
+                    <p style="color: var(--gray-500);">Your donation reaches those in need. Track your impact and see the smiles you create.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured NGOs -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Verified NGOs Near You</h2>
+                <p>Trusted organizations ready to receive and distribute donations</p>
+            </div>
+            <div class="ngo-grid" id="featured-ngos">
+                <!-- Hope Foundation -->
+                <div class="ngo-card">
+                    <div class="ngo-logo">
+                        <i class="fa-solid fa-heart" style="color: var(--danger); font-size: 2rem;"></i>
+                    </div>
+                    <div class="ngo-info">
+                        <h3>Hope Foundation <span class="badge badge-verified">Verified</span></h3>
+                        <div class="ngo-meta">
+                            <span><i class="fa-solid fa-location-dot"></i> Lucknow</span>
+                            <span><i class="fa-solid fa-star" style="color: var(--amber);"></i> 4.8</span>
+                        </div>
+                        <div class="focus-tags">
+                            <span class="focus-tag">Food Distribution</span>
+                            <span class="focus-tag">Child Education</span>
+                            <span class="focus-tag">Women Empowerment</span>
+                        </div>
+                        <p style="font-size:0.85rem; color: var(--gray-500); margin-top: 0.5rem;">1,200+ donations received</p>
+                        <a href="./ngo-detail.html?id=1" class="btn btn-outline btn-sm mt-1">View Profile</a>
+                    </div>
+                </div>
+
+                <!-- Helping Hands -->
+                <div class="ngo-card">
+                    <div class="ngo-logo">
+                        <i class="fa-solid fa-hands-holding-child" style="color: var(--primary-500); font-size: 2rem;"></i>
+                    </div>
+                    <div class="ngo-info">
+                        <h3>Helping Hands Varanasi <span class="badge badge-verified">Verified</span></h3>
+                        <div class="ngo-meta">
+                            <span><i class="fa-solid fa-location-dot"></i> Varanasi</span>
+                            <span><i class="fa-solid fa-star" style="color: var(--amber);"></i> 4.7</span>
+                        </div>
+                        <div class="focus-tags">
+                            <span class="focus-tag">Elderly Care</span>
+                            <span class="focus-tag">Food Rescue</span>
+                            <span class="focus-tag">Clothes Bank</span>
+                        </div>
+                        <p style="font-size:0.85rem; color: var(--gray-500); margin-top: 0.5rem;">850+ donations received</p>
+                        <a href="./ngo-detail.html?id=2" class="btn btn-outline btn-sm mt-1">View Profile</a>
+                    </div>
+                </div>
+
+                <!-- Register NGO Card -->
+                <div class="ngo-card" style="border: 2px dashed var(--primary-500); background: var(--primary-50);">
+                    <div class="ngo-logo" style="background: var(--primary-500); color: white;">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                    <div class="ngo-info">
+                        <h3>Register Your NGO</h3>
+                        <p style="font-size:0.9rem; color: var(--gray-500);">Are you an NGO serving communities? Join AnnaJyoti to receive donations directly.</p>
+                        <a href="./ngo-register.html" class="btn btn-primary btn-sm mt-1">Register Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories Preview -->
+    <section class="section" style="background: var(--primary-50);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Impact Stories</h2>
+                <p>Real stories of change from our community</p>
+            </div>
+            <div class="stories-grid" id="stories-preview">
+                <!-- Story 1 -->
+                <div class="story-card">
+                    <div class="story-image" style="background: linear-gradient(135deg, var(--primary-500), var(--primary));">
+                        <div style="padding: 2rem; color: white;">
+                            <i class="fa-solid fa-quote-right" style="font-size: 3rem; opacity: 0.3;"></i>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span><i class="fa-solid fa-user"></i> Priya Sharma</span>
+                            <span><i class="fa-solid fa-calendar"></i> 2 days ago</span>
+                        </div>
+                        <h3>Wedding Food Feeds 200 Children</h3>
+                        <p style="color: var(--gray-500); font-size: 0.9rem;">Excess food from my sister's wedding in Lucknow was picked up within 30 minutes and distributed to an orphanage. Amazing platform!</p>
+                        <a href="./story-detail.html?id=1" class="btn btn-ghost btn-sm">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="story-card">
+                    <div class="story-image" style="background: linear-gradient(135deg, var(--amber), var(--saffron));">
+                        <div style="padding: 2rem; color: white;">
+                            <i class="fa-solid fa-quote-right" style="font-size: 3rem; opacity: 0.3;"></i>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span><i class="fa-solid fa-building-columns"></i> Hope Foundation</span>
+                            <span><i class="fa-solid fa-calendar"></i> 5 days ago</span>
+                        </div>
+                        <h3>Books Create a Library for Slum Children</h3>
+                        <p style="color: var(--gray-500); font-size: 0.9rem;">Received 500+ books through AnnaJyoti. We've started a small library that serves 80 children daily. Thank you donors!</p>
+                        <a href="./story-detail.html?id=2" class="btn btn-ghost btn-sm">Read More →</a>
+                    </div>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="story-card">
+                    <div class="story-image" style="background: linear-gradient(135deg, var(--primary-700), var(--dark));">
+                        <div style="padding: 2rem; color: white;">
+                            <i class="fa-solid fa-quote-right" style="font-size: 3rem; opacity: 0.3;"></i>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span><i class="fa-solid fa-truck"></i> Rahul Verma</span>
+                            <span><i class="fa-solid fa-calendar"></i> 1 week ago</span>
+                        </div>
+                        <h3>100 Deliveries as a Volunteer</h3>
+                        <p style="color: var(--gray-500); font-size: 0.9rem;">Just completed my 100th pickup! Every delivery reminds me why I joined AnnaJyoti. The smiles are priceless.</p>
+                        <a href="./story-detail.html?id=3" class="btn btn-ghost btn-sm">Read More →</a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: var(--space-xl);">
+                <a href="./stories.html" class="btn btn-outline">View All Stories</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background: var(--dark); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="color: var(--white); margin-bottom: var(--space-lg);">Ready to Make a Difference?</h2>
+            <p style="color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto var(--space-xl); font-size: 1.1rem;">
+                Join thousands of donors, NGOs, and volunteers working together to create a hunger-free India.
+            </p>
+            <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
+                <a href="./register.html" class="btn btn-white btn-lg">Join as Donor</a>
+                <a href="./ngo-register.html" class="btn btn-amber btn-lg">Register Your NGO</a>
+                <a href="./volunteer.html" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.5); color: white;">Become a Volunteer</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <svg width="36" height="36" viewBox="0 0 36 36">
+                            <ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/>
+                            <ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/>
+                            <path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/>
+                            <path d="M18 11 C16 15 15 18 16 22 C17 24 18 26 18 26 C18 26 19 24 20 22 C21 18 20 15 18 11Z" fill="#FAC030"/>
+                            <path d="M18 13 C17 16 17 19 17.5 22 C17.8 24 18 25 18 25 C18 25 18.2 24 18.5 22 C19 19 19 16 18 13Z" fill="#FFF0A0"/>
+                            <g transform="translate(6,16) rotate(-25)">
+                                <line x1="0" y1="0" x2="0" y2="12" stroke="#8FAE60" stroke-width="1.5"/>
+                                <ellipse cx="-2" cy="4" rx="2" ry="4" fill="#A8C470" transform="rotate(-15)"/>
+                                <ellipse cx="2" cy="8" rx="2" ry="4" fill="#8FAE60" transform="rotate(15)"/>
+                            </g>
+                            <g transform="translate(30,16) rotate(25)">
+                                <line x1="0" y1="0" x2="0" y2="12" stroke="#8FAE60" stroke-width="1.5"/>
+                                <ellipse cx="2" cy="4" rx="2" ry="4" fill="#A8C470" transform="rotate(15)"/>
+                                <ellipse cx="-2" cy="8" rx="2" ry="4" fill="#8FAE60" transform="rotate(-15)"/>
+                            </g>
+                        </svg>
+                        <span style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: white;">
+                            <span style="color: #52B788;">Anna</span><span style="color: #E8A040;">Jyoti</span>
+                        </span>
+                    </div>
+                    <p>Connecting donors with verified NGOs across India. Technology in service of humanity. Zero waste. Zero hunger.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="./about.html">About Us</a>
+                    <a href="./how-it-works.html">How It Works</a>
+                    <a href="./impact.html">Our Impact</a>
+                    <a href="./stories.html">Stories</a>
+                    <a href="./blog.html">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Involved</h4>
+                    <a href="./donate-food.html">Donate Food</a>
+                    <a href="./donate-items.html">Donate Items</a>
+                    <a href="./volunteer.html">Volunteer</a>
+                    <a href="./ngo-register.html">Register NGO</a>
+                    <a href="./leaderboard.html">Leaderboard</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="./contact.html">Contact Us</a>
+                    <a href="./faq.html">FAQ</a>
+                    <a href="./privacy.html">Privacy Policy</a>
+                    <a href="./terms.html">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AnnaJyoti. All rights reserved. Made with ❤️ in India.</p>
+                <p>annajyoti.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+    <script>
+        // Fetch live stats
+        async function loadStats() {
+            try {
+                const data = await http.get('/impact/overview');
+                document.getElementById('stat-meals').textContent = formatCount(data.mealsSaved || 12847);
+                document.getElementById('stat-ngos').textContent = formatCount(data.ngoCount || 156);
+                document.getElementById('stat-volunteers').textContent = formatCount(data.volunteerCount || 2340);
+                document.getElementById('stat-cities').textContent = formatCount(data.cityCount || 48);
+            } catch (error) {
+                console.log('Stats will load when backend is connected');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', loadStats);
+    </script>
+</body>
+</html>

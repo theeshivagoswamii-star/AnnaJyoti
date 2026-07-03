@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Stories - AnnaJyoti</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><ellipse cx='18' cy='26' rx='14' ry='5' fill='%23E8A040'/><ellipse cx='18' cy='24' rx='12' ry='4' fill='%23F5B84A'/><path d='M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z' fill='%23E8780A'/></svg>">
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .featured-story { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); background: white; border-radius: var(--radius-xl); overflow: hidden; margin-bottom: var(--space-2xl); border: 1px solid var(--gray-100); }
+        .featured-story-image { min-height: 400px; background: linear-gradient(135deg, var(--primary), var(--dark)); display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem; }
+        .featured-story-content { padding: var(--space-2xl); display: flex; flex-direction: column; justify-content: center; }
+        .filter-tabs { display: flex; gap: var(--space-sm); margin-bottom: var(--space-xl); flex-wrap: wrap; }
+        .filter-tab { padding: 0.5rem 1.25rem; border-radius: var(--radius-full); border: 2px solid var(--gray-100); background: white; cursor: pointer; font-weight: 500; transition: all var(--transition-fast); }
+        .filter-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+        @media (max-width: 768px) { .featured-story { grid-template-columns: 1fr; } .featured-story-image { min-height: 200px; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar"><div class="container"><a href="./index.html" class="navbar-brand"><svg width="36" height="36" viewBox="0 0 36 36"><ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/><ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/><path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/></svg><span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span></a><ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./donate-food.html">Donate</a></li><li><a href="./ngos.html">NGOs</a></li><li><a href="./stories.html" class="active">Stories</a></li><li><a href="./impact.html">Impact</a></li><li><a href="./about.html">About</a></li></ul></div></nav>
+
+    <div class="container">
+        <div style="padding: var(--space-2xl) 0;">
+            <h1>Impact Stories</h1>
+            <p style="color:var(--gray-500);margin-bottom:var(--space-xl);">Real stories of change, hope, and community service.</p>
+
+            <!-- Featured Story -->
+            <div class="featured-story">
+                <div class="featured-story-image"><i class="fa-solid fa-heart"></i></div>
+                <div class="featured-story-content">
+                    <span class="badge badge-amber">Featured Story</span>
+                    <h2 style="margin:var(--space-md) 0;">Wedding Food Feeds 200 Children in Lucknow Orphanage</h2>
+                    <p style="color:var(--gray-500);">Excess food from a wedding in Gomti Nagar was posted on AnnaJyoti at 10 PM. Within 30 minutes, Hope Foundation claimed it. By 11 PM, 200 children at Asha Kiran Orphanage had a warm, delicious meal.</p>
+                    <div style="display:flex;gap:var(--space-lg);color:var(--gray-500);font-size:0.9rem;margin-top:var(--space-md);">
+                        <span><i class="fa-solid fa-user"></i> Priya Sharma</span>
+                        <span><i class="fa-solid fa-calendar"></i> June 28, 2024</span>
+                        <span><i class="fa-solid fa-eye"></i> 1,245 views</span>
+                    </div>
+                    <a href="./story-detail.html?id=1" class="btn btn-primary mt-2">Read Full Story</a>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All Stories</button>
+                <button class="filter-tab" data-filter="Food">🍚 Food</button>
+                <button class="filter-tab" data-filter="Clothes">👕 Clothes</button>
+                <button class="filter-tab" data-filter="Books">📚 Books</button>
+                <button class="filter-tab" data-filter="Volunteer">🚚 Volunteer</button>
+            </div>
+
+            <!-- Stories Grid -->
+            <div class="stories-grid" id="stories-grid"></div>
+
+            <div style="text-align:center;margin-top:var(--space-2xl);">
+                <button class="btn btn-outline btn-lg" id="load-more-btn">Load More Stories</button>
+            </div>
+
+            <!-- Share Story CTA -->
+            <div style="text-align:center;margin-top:var(--space-2xl);padding:var(--space-2xl);background:var(--primary-50);border-radius:var(--radius-lg);">
+                <h3>Have a Story to Share?</h3>
+                <p style="color:var(--gray-500);margin-bottom:var(--space-lg);">Share your experience and inspire others to join the movement.</p>
+                <button class="btn btn-primary btn-lg" onclick="showStoryModal()">Share Your Story</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Modal -->
+    <div class="modal" id="story-modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Share Your Story</h3><button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div>
+            <form id="story-form">
+                <div class="form-group"><label class="form-label">Title</label><input type="text" class="form-input" id="story-title" required></div>
+                <div class="form-group"><label class="form-label">Category</label><select class="form-select" id="story-category"><option>Food</option><option>Clothes</option><option>Books</option><option>Volunteer</option><option>Other</option></select></div>
+                <div class="form-group"><label class="form-label">Your Story</label><textarea class="form-textarea" id="story-content" rows="6" required></textarea></div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Story</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2024 AnnaJyoti.</p></div></div></footer>
+
+    <script src="./app.js"></script>
+    <script>
+        const stories = [
+            { id:1, title:'Wedding Food Feeds 200 Children', author:'Priya Sharma', category:'Food', date:'2024-06-28', views:1245, likes:89, excerpt:'Excess food from my wedding was picked up within 30 minutes...' },
+            { id:2, title:'Books Create a Library', author:'Hope Foundation', category:'Books', date:'2024-06-25', views:890, likes:67, excerpt:'500+ books received, serving 80 children daily...' },
+            { id:3, title:'100 Deliveries Milestone', author:'Rahul Verma', category:'Volunteer', date:'2024-06-20', views:756, likes:54, excerpt:'Completed my 100th pickup! Every delivery reminds me why I volunteer...' },
+            { id:4, title:'Winter Clothes Warm 500 People', author:'Meera Gupta', category:'Clothes', date:'2024-06-15', views:632, likes:43, excerpt:'Donated 50 winter jackets that reached homeless shelters...' },
+            { id:5, title:'Restaurant Feeds Daily', author:'Spice Garden Restaurant', category:'Food', date:'2024-06-10', views:510, likes:38, excerpt:'We donate surplus food daily through AnnaJyoti...' },
+            { id:6, title:'Hostel Items Find New Homes', author:'Ankit Singh', category:'Other', date:'2024-06-05', views:445, likes:31, excerpt:'Graduating students donated buckets, mats, and utensils...' }
+        ];
+
+        function renderStories(filter = 'all') {
+            const filtered = filter === 'all' ? stories : stories.filter(s => s.category === filter);
+            document.getElementById('stories-grid').innerHTML = filtered.map(s => `
+                <div class="story-card">
+                    <div class="story-image" style="background: linear-gradient(135deg, var(--primary-500), var(--primary));display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;">
+                        <i class="fa-solid fa-${s.category === 'Food' ? 'bowl-food' : s.category === 'Books' ? 'book' : s.category === 'Clothes' ? 'shirt' : 'heart'}"></i>
+                    </div>
+                    <div class="story-content">
+                        <span class="badge badge-${s.category === 'Food' ? 'amber' : 'green'}">${s.category}</span>
+                        <h3 style="margin:0.5rem 0;">${s.title}</h3>
+                        <p style="color:var(--gray-500);font-size:0.9rem;">${s.excerpt}</p>
+                        <div class="story-meta">
+                            <span><i class="fa-solid fa-user"></i> ${s.author}</span>
+                            <span><i class="fa-solid fa-calendar"></i> ${formatDate(s.date)}</span>
+                            <span><i class="fa-solid fa-heart" style="color:var(--danger);"></i> ${s.likes}</span>
+                        </div>
+                        <a href="./story-detail.html?id=${s.id}" class="btn btn-ghost btn-sm">Read More →</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderStories(tab.dataset.filter);
+            });
+        });
+
+        function showStoryModal() {
+            if (!Auth.isLoggedIn()) { toast('Please login to share a story', 'warn'); return; }
+            document.getElementById('story-modal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('story-modal').style.display = 'none'; }
+
+        document.getElementById('story-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                await http.post('/stories', {
+                    title: document.getElementById('story-title').value,
+                    category: document.getElementById('story-category').value,
+                    content: document.getElementById('story-content').value
+                });
+                toast('Story submitted for review!', 'success');
+                closeModal();
+            } catch (error) { toast(error.message, 'error'); }
+        });
+
+        renderStories();
+        document.getElementById('load-more-btn').addEventListener('click', () => toast('Loading more stories...', 'info'));
+    </script>
+</body>
+</html>

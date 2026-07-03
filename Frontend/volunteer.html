@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Volunteer - AnnaJyoti | Roshni failao, Seva karo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><ellipse cx='18' cy='26' rx='14' ry='5' fill='%23E8A040'/><ellipse cx='18' cy='24' rx='12' ry='4' fill='%23F5B84A'/><path d='M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z' fill='%23E8780A'/></svg>">
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .volunteer-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: var(--space-3xl) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .volunteer-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(82,183,136,0.2) 0%, transparent 50%);
+        }
+        .volunteer-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .volunteer-hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: var(--space-md);
+        }
+        .volunteer-hero p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.2rem;
+            margin-bottom: var(--space-xl);
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-lg);
+            margin: var(--space-2xl) 0;
+        }
+        .benefit-card {
+            text-align: center;
+            padding: var(--space-xl);
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-100);
+            transition: all var(--transition-fast);
+        }
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .benefit-card i {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-md);
+            display: block;
+        }
+        .steps-horizontal {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-xl);
+            margin: var(--space-2xl) 0;
+        }
+        .step-card {
+            text-align: center;
+            position: relative;
+        }
+        .step-card .step-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--primary-50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-md);
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .requirements-list {
+            list-style: none;
+            padding: 0;
+        }
+        .requirements-list li {
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        .requirements-list li i {
+            color: var(--primary-500);
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        .volunteer-form-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            border: 1px solid var(--gray-100);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .availability-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-sm);
+        }
+        @media (max-width: 960px) {
+            .benefits-grid,
+            .steps-horizontal {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .benefits-grid,
+            .steps-horizontal {
+                grid-template-columns: 1fr;
+            }
+            .volunteer-hero h1 {
+                font-size: 2rem;
+            }
+            .availability-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="./index.html" class="navbar-brand">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                    <ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/>
+                    <ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/>
+                    <path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/>
+                    <path d="M18 11 C16 15 15 18 16 22 C17 24 18 26 18 26 C18 26 19 24 20 22 C21 18 20 15 18 11Z" fill="#FAC030"/>
+                    <path d="M18 13 C17 16 17 19 17.5 22 C17.8 24 18 25 18 25 C18 25 18.2 24 18.5 22 C19 19 19 16 18 13Z" fill="#FFF0A0"/>
+                </svg>
+                <span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./donate-food.html">Donate</a></li>
+                <li><a href="./ngos.html">NGOs</a></li>
+                <li><a href="./stories.html">Stories</a></li>
+                <li><a href="./impact.html">Impact</a></li>
+                <li><a href="./about.html">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="./login.html" class="btn btn-outline btn-sm" id="nav-login-btn">Login</a>
+                <a href="./register.html" class="btn btn-primary btn-sm" id="nav-register-btn">Register</a>
+                <div class="user-menu" id="user-menu" style="display:none;">
+                    <div class="avatar avatar-btn" id="user-avatar" style="cursor:pointer;">U</div>
+                    <div class="dropdown">
+                        <div style="padding:0.75rem 1rem;border-bottom:1px solid var(--gray-100);"><strong id="user-name">User</strong></div>
+                        <a href="./volunteer-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                        <button id="nav-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                    </div>
+                </div>
+                <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav">
+        <a href="./index.html">Home</a>
+        <a href="./donate-food.html">Donate Food</a>
+        <a href="./donate-items.html">Donate Items</a>
+        <a href="./ngos.html">NGOs</a>
+        <a href="./stories.html">Stories</a>
+        <a href="./volunteer.html">Volunteer</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="volunteer-hero">
+        <div class="volunteer-hero-content">
+            <h1>Make a Difference in Your City</h1>
+            <p>Join 2,340+ volunteers who are the backbone of AnnaJyoti. Pick up donations and deliver hope to those in need.</p>
+            <a href="#register-form" class="btn btn-white btn-xl">Register as Volunteer</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Benefits -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Why Volunteer With Us?</h2>
+                <p>Becoming an AnnaJyoti volunteer comes with great rewards</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fa-solid fa-star" style="color:var(--amber);"></i>
+                    <h4>Earn Points</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Get points for every delivery. Climb the leaderboard and earn badges.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fa-solid fa-certificate" style="color:var(--primary-500);"></i>
+                    <h4>Certificate</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Receive an official volunteer certificate recognizing your service.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fa-solid fa-trophy" style="color:var(--saffron);"></i>
+                    <h4>Recognition</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Get featured on our leaderboard and social media for outstanding work.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fa-solid fa-heart" style="color:var(--danger);"></i>
+                    <h4>Real Impact</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">See the direct impact of your work on people's lives in your community.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="section" style="background:var(--primary-50);border-radius:var(--radius-xl);padding:var(--space-2xl);">
+            <div class="section-header">
+                <h2>How Volunteering Works</h2>
+                <p>Simple 4-step process to start making a difference</p>
+            </div>
+            <div class="steps-horizontal">
+                <div class="step-card">
+                    <div class="step-circle">1</div>
+                    <h4>Register</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Sign up as a volunteer with your details and availability.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-circle">2</div>
+                    <h4>Get Notified</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Receive pickup requests near your location when donations are ready.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-circle">3</div>
+                    <h4>Pick Up</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Collect the donation from the donor and confirm pickup in the app.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-circle">4</div>
+                    <h4>Deliver</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Drop off at the NGO and earn points. That's it!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Requirements -->
+        <section class="section">
+            <div class="section-header">
+                <h2>What You Need</h2>
+                <p>Basic requirements to become a volunteer</p>
+            </div>
+            <div style="max-width:600px;margin:0 auto;">
+                <ul class="requirements-list">
+                    <li><i class="fa-solid fa-check-circle"></i> Must be 18 years or older</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Have a valid ID proof (Aadhaar, DL, etc.)</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Own a vehicle (bike, scooter, or car) for pickups</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Smartphone with internet for app notifications</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Willing to travel within your city (typically 5-15 km)</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Commitment to food safety and timely delivery</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Registration Form -->
+        <section class="section" id="register-form">
+            <div class="section-header">
+                <h2>Register as a Volunteer</h2>
+                <p>Fill in your details and start your journey of service</p>
+            </div>
+            <div class="volunteer-form-container">
+                <form id="volunteer-register-form">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" id="vol-name" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-input" id="vol-phone" placeholder="10-digit number" maxlength="10" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="vol-email" placeholder="your@email.com">
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);">
+                        <div class="form-group">
+                            <label class="form-label">City *</label>
+                            <select class="form-select" id="vol-city" required>
+                                <option value="">Select city</option>
+                                <option value="Lucknow">Lucknow</option>
+                                <option value="Varanasi">Varanasi</option>
+                                <option value="Kanpur">Kanpur</option>
+                                <option value="Agra">Agra</option>
+                                <option value="Prayagraj">Prayagraj</option>
+                                <option value="Noida">Noida</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" class="form-input" id="vol-pincode" placeholder="6-digit pincode" maxlength="6">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Vehicle Type *</label>
+                        <select class="form-select" id="vol-vehicle" required>
+                            <option value="">Select vehicle</option>
+                            <option value="bike">Bike / Scooter</option>
+                            <option value="car">Car</option>
+                            <option value="auto">Auto Rickshaw</option>
+                            <option value="cycle">Bicycle</option>
+                            <option value="walking">Walking (nearby only)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Availability *</label>
+                        <p style="font-size:0.85rem;color:var(--gray-500);margin-bottom:var(--space-sm);">Select when you're usually available:</p>
+                        <div class="availability-grid">
+                            <label class="form-checkbox"><input type="checkbox" value="weekday_morning"> Weekday Mornings</label>
+                            <label class="form-checkbox"><input type="checkbox" value="weekday_afternoon"> Weekday Afternoons</label>
+                            <label class="form-checkbox"><input type="checkbox" value="weekday_evening"> Weekday Evenings</label>
+                            <label class="form-checkbox"><input type="checkbox" value="weekend_morning"> Weekend Mornings</label>
+                            <label class="form-checkbox"><input type="checkbox" value="weekend_afternoon"> Weekend Afternoons</label>
+                            <label class="form-checkbox"><input type="checkbox" value="weekend_evening"> Weekend Evenings</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Why do you want to volunteer?</label>
+                        <textarea class="form-textarea" id="vol-motivation" placeholder="Tell us why you want to join AnnaJyoti as a volunteer..." rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="vol-submit-btn">
+                        <i class="fa-solid fa-hand-sparkles"></i> Register as Volunteer
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Leaderboard Preview -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Top Volunteers</h2>
+                <p>Our most active volunteers this month</p>
+            </div>
+            <div class="table-card" style="max-width:700px;margin:0 auto;">
+                <table style="width:100%;">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>City</th>
+                            <th>Deliveries</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>🥇</td>
+                            <td><strong>Rahul Verma</strong></td>
+                            <td>Lucknow</td>
+                            <td>105</td>
+                            <td><span class="badge badge-amber">1,250 pts</span></td>
+                        </tr>
+                        <tr>
+                            <td>🥈</td>
+                            <td><strong>Anita Singh</strong></td>
+                            <td>Varanasi</td>
+                            <td>87</td>
+                            <td><span class="badge badge-amber">980 pts</span></td>
+                        </tr>
+                        <tr>
+                            <td>🥉</td>
+                            <td><strong>Vikram Patel</strong></td>
+                            <td>Kanpur</td>
+                            <td>72</td>
+                            <td><span class="badge badge-amber">840 pts</span></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><strong>Sunita Devi</strong></td>
+                            <td>Agra</td>
+                            <td>58</td>
+                            <td><span class="badge badge-green">620 pts</span></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><strong>Rajesh Kumar</strong></td>
+                            <td>Lucknow</td>
+                            <td>45</td>
+                            <td><span class="badge badge-green">510 pts</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="text-align:center;margin-top:var(--space-xl);">
+                <a href="./leaderboard.html" class="btn btn-outline">View Full Leaderboard</a>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;">
+                        <svg width="36" height="36" viewBox="0 0 36 36">
+                            <ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/>
+                            <path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/>
+                        </svg>
+                        <span style="font-family:var(--font-heading);font-size:1.25rem;font-weight:800;color:white;">
+                            <span style="color:#52B788;">Anna</span><span style="color:#E8A040;">Jyoti</span>
+                        </span>
+                    </div>
+                    <p>Connecting donors with verified NGOs across India.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="./about.html">About Us</a>
+                    <a href="./how-it-works.html">How It Works</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Involved</h4>
+                    <a href="./donate-food.html">Donate Food</a>
+                    <a href="./volunteer.html">Volunteer</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="./contact.html">Contact Us</a>
+                    <a href="./faq.html">FAQ</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AnnaJyoti. All rights reserved. Made with ❤️ in India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+    <script>
+        document.getElementById('volunteer-register-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('vol-name').value.trim();
+            const phone = document.getElementById('vol-phone').value.trim();
+            const email = document.getElementById('vol-email').value.trim();
+            const city = document.getElementById('vol-city').value;
+            const pincode = document.getElementById('vol-pincode').value.trim();
+            const vehicle = document.getElementById('vol-vehicle').value;
+            const motivation = document.getElementById('vol-motivation').value.trim();
+
+            const availability = Array.from(
+                document.querySelectorAll('.availability-grid input[type="checkbox"]:checked')
+            ).map(cb => cb.value);
+
+            if (!name || !phone || !city || !vehicle) {
+                toast('Please fill all required fields', 'error');
+                return;
+            }
+
+            if (!validatePhone(phone)) {
+                toast('Please enter a valid 10-digit phone number', 'error');
+                return;
+            }
+
+            if (availability.length === 0) {
+                toast('Please select at least one availability slot', 'error');
+                return;
+            }
+
+            const submitBtn = document.getElementById('vol-submit-btn');
+            setLoading(submitBtn, true);
+
+            try {
+                const payload = {
+                    name: name,
+                    phone: phone,
+                    email: email || undefined,
+                    city: city,
+                    state: 'Uttar Pradesh',
+                    pincode: pincode || undefined,
+                    vehicle_type: vehicle,
+                    availability: availability,
+                    motivation: motivation || undefined
+                };
+
+                await http.post('/volunteers/register', payload);
+                toast('Registration submitted successfully! We will verify your details and get back to you.', 'success');
+                
+                document.getElementById('volunteer-register-form').reset();
+                
+                setTimeout(function() {
+                    if (Auth.isLoggedIn()) {
+                        window.location.href = '/volunteer-dashboard.html';
+                    }
+                }, 2000);
+
+            } catch (error) {
+                toast(error.message || 'Registration failed. Please try again.', 'error');
+            } finally {
+                setLoading(submitBtn, false);
+            }
+        });
+
+        // Pre-fill if logged in
+        if (Auth.isLoggedIn()) {
+            var user = Auth.getUser();
+            if (user) {
+                var nameInput = document.getElementById('vol-name');
+                var emailInput = document.getElementById('vol-email');
+                var phoneInput = document.getElementById('vol-phone');
+                
+                if (nameInput && user.name) nameInput.value = user.name;
+                if (emailInput && user.email) emailInput.value = user.email;
+                if (phoneInput && user.phone) phoneInput.value = user.phone;
+            }
+        }
+    </script>
+</body>
+</html>

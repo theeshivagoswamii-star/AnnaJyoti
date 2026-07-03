@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - AnnaJyoti | Roshni failao, Seva karo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><ellipse cx='18' cy='26' rx='14' ry='5' fill='%23E8A040'/><ellipse cx='18' cy='24' rx='12' ry='4' fill='%23F5B84A'/><path d='M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z' fill='%23E8780A'/></svg>">
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 72px); }
+        .admin-sidebar { background: var(--dark); color: white; padding: var(--space-lg); position: sticky; top: 72px; height: calc(100vh - 72px); overflow-y: auto; }
+        .admin-sidebar .nav-item { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-lg); border-radius: var(--radius-md); color: rgba(255,255,255,0.7); font-weight: 500; margin-bottom: var(--space-xs); transition: all var(--transition-fast); cursor: pointer; border: none; background: none; width: 100%; font-size: 0.9rem; text-align: left; }
+        .admin-sidebar .nav-item:hover, .admin-sidebar .nav-item.active { background: rgba(255,255,255,0.1); color: white; }
+        .admin-sidebar .nav-item i { width: 20px; text-align: center; }
+        .admin-main { background: var(--primary-50); padding: var(--space-xl); }
+        .admin-tab { display: none; }
+        .admin-tab.active { display: block; }
+        .stats-grid-dash { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); margin-bottom: var(--space-xl); }
+        .stat-card-dash { background: white; border-radius: var(--radius-lg); padding: var(--space-xl); border: 1px solid var(--gray-100); }
+        .stat-card-dash .stat-value { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--primary); }
+        .stat-card-dash .stat-label { color: var(--gray-500); font-size: 0.85rem; }
+        .admin-table { width: 100%; border-collapse: collapse; background: white; border-radius: var(--radius-lg); overflow: hidden; }
+        .admin-table th { background: var(--dark); color: white; padding: var(--space-md) var(--space-lg); text-align: left; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+        .admin-table td { padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--gray-100); font-size: 0.9rem; }
+        .admin-table tr:hover td { background: var(--primary-50); }
+        .search-filter-bar { display: flex; gap: var(--space-md); margin-bottom: var(--space-lg); flex-wrap: wrap; }
+        .search-filter-bar input, .search-filter-bar select { padding: 0.65rem 1rem; border: 2px solid var(--gray-100); border-radius: var(--radius-sm); font-family: var(--font-body); }
+        .health-card { background: white; border-radius: var(--radius-lg); padding: var(--space-xl); border: 1px solid var(--gray-100); margin-bottom: var(--space-md); display: flex; align-items: center; gap: var(--space-lg); }
+        .health-indicator { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
+        .health-indicator.green { background: var(--primary-500); box-shadow: 0 0 8px rgba(82,183,136,0.5); }
+        .health-indicator.red { background: var(--danger); box-shadow: 0 0 8px rgba(230,57,70,0.5); }
+        .health-indicator.amber { background: var(--amber); box-shadow: 0 0 8px rgba(232,160,64,0.5); }
+        .action-btn { padding: 0.35rem 0.75rem; border: none; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: all var(--transition-fast); }
+        .action-btn.approve { background: var(--primary-100); color: var(--primary); }
+        .action-btn.approve:hover { background: var(--primary-500); color: white; }
+        .action-btn.reject { background: #FFE5E5; color: var(--danger); }
+        .action-btn.reject:hover { background: var(--danger); color: white; }
+        .action-btn.ban { background: #FFE5E5; color: var(--danger); }
+        .action-btn.activate { background: var(--primary-100); color: var(--primary); }
+        @media (max-width: 960px) {
+            .admin-layout { grid-template-columns: 1fr; }
+            .admin-sidebar { display: none; position: fixed; z-index: 999; width: 240px; left: 0; top: 72px; bottom: 0; }
+            .admin-sidebar.mobile-open { display: block; }
+            .stats-grid-dash { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .stats-grid-dash { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="./index.html" class="navbar-brand">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                    <ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/>
+                    <path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/>
+                </svg>
+                <span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span>
+            </a>
+            <div style="display:flex;align-items:center;gap:var(--space-md);">
+                <span class="badge badge-red">Admin Panel</span>
+                <button class="mobile-toggle mobile-sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-layout">
+        <!-- Admin Sidebar -->
+        <div class="admin-sidebar" id="admin-sidebar">
+            <div style="padding-bottom:var(--space-lg);margin-bottom:var(--space-lg);border-bottom:1px solid rgba(255,255,255,0.1);">
+                <strong style="font-size:0.75rem;text-transform:uppercase;color:rgba(255,255,255,0.5);">Admin Navigation</strong>
+            </div>
+            <button class="nav-item active" data-tab="dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
+            <button class="nav-item" data-tab="users"><i class="fa-solid fa-users"></i> Users</button>
+            <button class="nav-item" data-tab="ngo-verification"><i class="fa-solid fa-building-columns"></i> NGO Verification</button>
+            <button class="nav-item" data-tab="reports"><i class="fa-solid fa-flag"></i> Reports</button>
+            <button class="nav-item" data-tab="audit-logs"><i class="fa-solid fa-clipboard-list"></i> Audit Logs</button>
+            <button class="nav-item" data-tab="system-health"><i class="fa-solid fa-heart-pulse"></i> System Health</button>
+            <div style="padding-top:var(--space-lg);margin-top:var(--space-lg);border-top:1px solid rgba(255,255,255,0.1);">
+                <button class="nav-item" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="admin-main">
+            <!-- Dashboard Tab -->
+            <div class="admin-tab active" id="tab-dashboard">
+                <h2 style="margin-bottom:var(--space-xl);">Admin Dashboard</h2>
+                <div class="stats-grid-dash">
+                    <div class="stat-card-dash"><div class="stat-value">1,847</div><div class="stat-label">Total Users</div></div>
+                    <div class="stat-card-dash"><div class="stat-value" style="color:var(--primary-500);">3,240</div><div class="stat-label">Total Donations</div></div>
+                    <div class="stat-card-dash"><div class="stat-value" style="color:var(--amber);">156</div><div class="stat-label">NGOs</div></div>
+                    <div class="stat-card-dash"><div class="stat-value" style="color:var(--danger);">12</div><div class="stat-label">Open Reports</div></div>
+                </div>
+                <div class="card" style="margin-bottom:var(--space-xl);">
+                    <div class="card-header"><h4>Recent Activity</h4></div>
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table">
+                            <thead><tr><th>Time</th><th>Action</th><th>User</th><th>Details</th></tr></thead>
+                            <tbody>
+                                <tr><td>2 min ago</td><td>Donation Created</td><td>Priya Sharma</td><td>Food donation - 20 servings</td></tr>
+                                <tr><td>15 min ago</td><td>NGO Claimed</td><td>Hope Foundation</td><td>Claimed donation #DON-042</td></tr>
+                                <tr><td>30 min ago</td><td>User Registered</td><td>Amit Kumar</td><td>New donor account</td></tr>
+                                <tr><td>1 hour ago</td><td>Pickup Completed</td><td>Rahul Verma</td><td>Delivered to Hope Foundation</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div class="admin-tab" id="tab-users">
+                <h2 style="margin-bottom:var(--space-xl);">User Management</h2>
+                <div class="search-filter-bar">
+                    <input type="text" id="user-search" placeholder="Search by name or email..." style="flex:1;min-width:200px;">
+                    <select id="user-role-filter">
+                        <option value="">All Roles</option>
+                        <option value="donor">Donor</option>
+                        <option value="volunteer">Volunteer</option>
+                        <option value="ngo">NGO</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                    <select id="user-status-filter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="suspended">Suspended</option>
+                        <option value="banned">Banned</option>
+                    </select>
+                </div>
+                <div class="card">
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table" id="users-table">
+                            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>City</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>#1001</td><td>Priya Sharma</td><td>priya@example.com</td><td><span class="badge badge-green">Donor</span></td><td>Lucknow</td><td><span class="badge badge-green">Active</span></td>
+                                    <td><button class="action-btn ban" onclick="toggleUserStatus(1001, 'banned')">Ban</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#1002</td><td>Rahul Verma</td><td>rahul@example.com</td><td><span class="badge badge-blue">Volunteer</span></td><td>Lucknow</td><td><span class="badge badge-green">Active</span></td>
+                                    <td><button class="action-btn ban" onclick="toggleUserStatus(1002, 'suspended')">Suspend</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#1003</td><td>Amit Kumar</td><td>ngo@hopefoundation.org</td><td><span class="badge badge-amber">NGO</span></td><td>Lucknow</td><td><span class="badge badge-green">Active</span></td>
+                                    <td><button class="action-btn ban" onclick="toggleUserStatus(1003, 'banned')">Ban</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#1004</td><td>Vikram Singh</td><td>vikram@example.com</td><td><span class="badge badge-green">Donor</span></td><td>Kanpur</td><td><span class="badge badge-red">Suspended</span></td>
+                                    <td><button class="action-btn activate" onclick="toggleUserStatus(1004, 'active')">Activate</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NGO Verification Tab -->
+            <div class="admin-tab" id="tab-ngo-verification">
+                <h2 style="margin-bottom:var(--space-xl);">NGO Verification Queue</h2>
+                <div class="card">
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table" id="ngo-verification-table">
+                            <thead><tr><th>ID</th><th>NGO Name</th><th>City</th><th>Reg Number</th><th>Applied</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>#N-015</td><td>New Hope NGO</td><td>Lucknow</td><td>LUC/2024/089</td><td>2 days ago</td><td><span class="badge badge-amber">Pending</span></td>
+                                    <td>
+                                        <button class="action-btn approve" onclick="verifyNgo(15, 'verified')">Approve</button>
+                                        <button class="action-btn reject" onclick="verifyNgo(15, 'rejected')">Reject</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#N-016</td><td>Care for All Trust</td><td>Varanasi</td><td>VNS/2024/045</td><td>5 days ago</td><td><span class="badge badge-amber">Pending</span></td>
+                                    <td>
+                                        <button class="action-btn approve" onclick="verifyNgo(16, 'verified')">Approve</button>
+                                        <button class="action-btn reject" onclick="verifyNgo(16, 'rejected')">Reject</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div class="admin-tab" id="tab-reports">
+                <h2 style="margin-bottom:var(--space-xl);">Content Moderation</h2>
+                <div class="card">
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table" id="reports-table">
+                            <thead><tr><th>ID</th><th>Reporter</th><th>Target</th><th>Reason</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>#R-042</td><td>Rajesh Kumar</td><td>Donation #DON-089</td><td>Inappropriate content</td><td>2 hours ago</td><td><span class="badge badge-red">Open</span></td>
+                                    <td>
+                                        <button class="action-btn approve" onclick="resolveReport(42, 'resolved')">Resolve</button>
+                                        <button class="action-btn reject" onclick="resolveReport(42, 'dismissed')">Dismiss</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#R-041</td><td>Sunita Devi</td><td>NGO #N-012</td><td>Suspicious activity</td><td>1 day ago</td><td><span class="badge badge-red">Open</span></td>
+                                    <td>
+                                        <button class="action-btn approve" onclick="resolveReport(41, 'resolved')">Resolve</button>
+                                        <button class="action-btn reject" onclick="resolveReport(41, 'dismissed')">Dismiss</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Logs Tab -->
+            <div class="admin-tab" id="tab-audit-logs">
+                <h2 style="margin-bottom:var(--space-xl);">Audit Logs</h2>
+                <div class="card">
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table" id="audit-logs-table">
+                            <thead><tr><th>ID</th><th>Actor</th><th>Action</th><th>Target</th><th>Details</th><th>IP</th><th>Time</th></tr></thead>
+                            <tbody>
+                                <tr><td>#L-5001</td><td>Admin</td><td>NGO Verified</td><td>NGO #N-014</td><td>Approved after document review</td><td>192.168.1.1</td><td>1 hour ago</td></tr>
+                                <tr><td>#L-5000</td><td>System</td><td>Auto-cleanup</td><td>OTPs</td><td>Expired OTPs cleaned</td><td>-</td><td>3 hours ago</td></tr>
+                                <tr><td>#L-4999</td><td>Admin</td><td>User Banned</td><td>User #1005</td><td>Violation of terms</td><td>192.168.1.1</td><td>5 hours ago</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Health Tab -->
+            <div class="admin-tab" id="tab-system-health">
+                <h2 style="margin-bottom:var(--space-xl);">System Health</h2>
+                <div class="health-card">
+                    <div class="health-indicator green"></div>
+                    <div style="flex:1;"><strong>Database (MySQL)</strong><p style="color:var(--gray-500);margin-bottom:0;">Connected · Railway · 45ms response</p></div>
+                    <span class="badge badge-green">Healthy</span>
+                </div>
+                <div class="health-card">
+                    <div class="health-indicator green"></div>
+                    <div style="flex:1;"><strong>Redis Cache</strong><p style="color:var(--gray-500);margin-bottom:0;">Connected · 2ms response</p></div>
+                    <span class="badge badge-green">Healthy</span>
+                </div>
+                <div class="health-card">
+                    <div class="health-indicator green"></div>
+                    <div style="flex:1;"><strong>Socket.IO</strong><p style="color:var(--gray-500);margin-bottom:0;">42 active connections</p></div>
+                    <span class="badge badge-green">Running</span>
+                </div>
+                <div class="health-card">
+                    <div class="health-indicator green"></div>
+                    <div style="flex:1;"><strong>Server Uptime</strong><p style="color:var(--gray-500);margin-bottom:0;" id="server-uptime">15 days, 7 hours, 23 minutes</p></div>
+                    <span class="badge badge-green">Stable</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+    <script>
+        // Auth check - admin only
+        if (!Auth.isLoggedIn()) {
+            window.location.href = '/login.html?redirect=/admin-panel.html';
+        } else {
+            var user = Auth.getUser();
+            if (user && user.role !== 'admin' && user.role !== 'super_admin' && user.role !== 'moderator') {
+                toast('Access denied. Admin only.', 'error');
+                setTimeout(function() {
+                    window.location.href = '/index.html';
+                }, 2000);
+            }
+        }
+
+        // Tab switching
+        var adminSidebar = document.getElementById('admin-sidebar');
+        var sidebarToggle = document.querySelector('.mobile-sidebar-toggle');
+
+        if (sidebarToggle && adminSidebar) {
+            sidebarToggle.addEventListener('click', function() {
+                adminSidebar.classList.toggle('mobile-open');
+            });
+        }
+
+        document.querySelectorAll('.admin-sidebar .nav-item').forEach(function(item) {
+            item.addEventListener('click', function() {
+                // Update active state
+                document.querySelectorAll('.admin-sidebar .nav-item').forEach(function(i) {
+                    i.classList.remove('active');
+                });
+                this.classList.add('active');
+
+                // Show corresponding tab
+                var tabName = this.dataset.tab;
+                document.querySelectorAll('.admin-tab').forEach(function(tab) {
+                    tab.classList.remove('active');
+                });
+                var targetTab = document.getElementById('tab-' + tabName);
+                if (targetTab) {
+                    targetTab.classList.add('active');
+                }
+
+                // Close mobile sidebar
+                if (window.innerWidth <= 960) {
+                    adminSidebar.classList.remove('mobile-open');
+                }
+            });
+        });
+
+        // Close sidebar on main click
+        document.querySelector('.admin-main').addEventListener('click', function() {
+            if (adminSidebar) {
+                adminSidebar.classList.remove('mobile-open');
+            }
+        });
+
+        // User search/filter
+        var userSearch = document.getElementById('user-search');
+        var userRoleFilter = document.getElementById('user-role-filter');
+        var userStatusFilter = document.getElementById('user-status-filter');
+
+        function filterUsers() {
+            var searchTerm = (userSearch ? userSearch.value.toLowerCase() : '');
+            var roleFilter = (userRoleFilter ? userRoleFilter.value : '');
+            var statusFilter = (userStatusFilter ? userStatusFilter.value : '');
+            
+            var rows = document.querySelectorAll('#users-table tbody tr');
+            rows.forEach(function(row) {
+                var text = row.textContent.toLowerCase();
+                var roleCell = row.cells[3].textContent.trim();
+                var statusCell = row.cells[5].textContent.trim();
+                
+                var matchSearch = !searchTerm || text.includes(searchTerm);
+                var matchRole = !roleFilter || roleCell.toLowerCase().includes(roleFilter);
+                var matchStatus = !statusFilter || statusCell.toLowerCase().includes(statusFilter);
+                
+                row.style.display = (matchSearch && matchRole && matchStatus) ? '' : 'none';
+            });
+        }
+
+        if (userSearch) userSearch.addEventListener('input', filterUsers);
+        if (userRoleFilter) userRoleFilter.addEventListener('change', filterUsers);
+        if (userStatusFilter) userStatusFilter.addEventListener('change', filterUsers);
+
+        // Toggle user status
+        function toggleUserStatus(userId, status) {
+            http.patch('/admin/users/' + userId + '/status', { status: status })
+                .then(function(data) {
+                    toast('User status updated to: ' + status, 'success');
+                    setTimeout(function() { location.reload(); }, 1000);
+                })
+                .catch(function(error) {
+                    toast(error.message || 'Failed to update user status', 'error');
+                });
+        }
+
+        // Verify NGO
+        function verifyNgo(ngoId, status) {
+            var reason = status === 'rejected' ? prompt('Enter rejection reason:') : '';
+            
+            http.patch('/admin/ngos/' + ngoId + '/verify', { 
+                status: status,
+                rejection_reason: reason || undefined
+            })
+                .then(function(data) {
+                    toast('NGO ' + status + ' successfully!', 'success');
+                    setTimeout(function() { location.reload(); }, 1000);
+                })
+                .catch(function(error) {
+                    toast(error.message || 'Failed to update NGO status', 'error');
+                });
+        }
+
+        // Resolve report
+        function resolveReport(reportId, status) {
+            http.patch('/admin/reports/' + reportId + '/resolve', { status: status })
+                .then(function(data) {
+                    toast('Report ' + status + '!', 'success');
+                    setTimeout(function() { location.reload(); }, 1000);
+                })
+                .catch(function(error) {
+                    toast(error.message || 'Failed to resolve report', 'error');
+                });
+        }
+
+        // Load admin stats
+        function loadAdminStats() {
+            try {
+                http.get('/admin/dashboard').then(function(data) {
+                    if (data) {
+                        // Update stats if API returns data
+                        console.log('Admin stats loaded');
+                    }
+                }).catch(function() {
+                    console.log('Admin stats will load when backend is connected');
+                });
+            } catch(e) {}
+        }
+
+        loadAdminStats();
+    </script>
+</body>
+</html>

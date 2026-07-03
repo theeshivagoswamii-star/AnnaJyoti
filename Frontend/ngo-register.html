@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register NGO - AnnaJyoti | Roshni failao, Seva karo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><ellipse cx='18' cy='26' rx='14' ry='5' fill='%23E8A040'/><ellipse cx='18' cy='24' rx='12' ry='4' fill='%23F5B84A'/><path d='M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z' fill='%23E8780A'/></svg>">
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .register-container { max-width: 800px; margin: 0 auto; padding: var(--space-2xl) 0; }
+        .step-form { display: none; }
+        .step-form.active { display: block; }
+        .progress-steps { display: flex; justify-content: space-between; margin-bottom: var(--space-2xl); position: relative; }
+        .progress-steps::before { content: ''; position: absolute; top: 18px; left: 10%; right: 10%; height: 3px; background: var(--gray-100); z-index: 0; }
+        .progress-step { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; flex: 1; }
+        .progress-dot { width: 40px; height: 40px; border-radius: 50%; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-weight: 700; transition: all var(--transition-base); }
+        .progress-step.active .progress-dot { background: var(--primary); color: white; }
+        .progress-step.completed .progress-dot { background: var(--primary-500); color: white; }
+        .progress-label { font-size: 0.8rem; color: var(--gray-500); margin-top: 0.5rem; text-align: center; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="./index.html" class="navbar-brand"><svg width="36" height="36" viewBox="0 0 36 36"><ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/><ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/><path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/></svg><span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span></a>
+            <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./ngos.html">NGOs</a></li></ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="register-container">
+            <h1>Register Your NGO</h1>
+            <p style="color:var(--gray-500);margin-bottom:var(--space-2xl);">Join AnnaJyoti's network of verified NGOs and start receiving donations.</p>
+
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="progress-step active" id="prog-1"><div class="progress-dot">1</div><span class="progress-label">Basic Info</span></div>
+                <div class="progress-step" id="prog-2"><div class="progress-dot">2</div><span class="progress-label">Contact</span></div>
+                <div class="progress-step" id="prog-3"><div class="progress-dot">3</div><span class="progress-label">Focus Areas</span></div>
+                <div class="progress-step" id="prog-4"><div class="progress-dot">4</div><span class="progress-label">Documents</span></div>
+            </div>
+
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%;"></div></div>
+
+            <form id="ngo-register-form">
+                <!-- Step 1: Basic Info -->
+                <div class="step-form active" id="step-1">
+                    <div class="card" style="padding:var(--space-xl);">
+                        <h3 style="margin-bottom:var(--space-lg);">Basic Information</h3>
+                        <div class="form-group"><label class="form-label">NGO Name *</label><input type="text" class="form-input" id="ngo-name" placeholder="Full name of your NGO" required></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);">
+                            <div class="form-group"><label class="form-label">Registration Type *</label><select class="form-select" id="reg-type" required><option value="">Select</option><option value="trust">Trust</option><option value="society">Society</option><option value="section8">Section 8 Company</option><option value="other">Other</option></select></div>
+                            <div class="form-group"><label class="form-label">Registration Number *</label><input type="text" class="form-input" id="reg-number" placeholder="e.g., LUC/12345/2020" required></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">Description *</label><textarea class="form-textarea" id="ngo-desc" placeholder="Describe your NGO's mission, activities, and impact..." rows="4" required></textarea></div>
+                        <div class="form-group"><label class="form-label">Year Established</label><input type="number" class="form-input" id="year-established" placeholder="e.g., 2015" min="1900" max="2025"></div>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg" onclick="nextStep(2)">Next Step →</button>
+                </div>
+
+                <!-- Step 2: Contact -->
+                <div class="step-form" id="step-2">
+                    <div class="card" style="padding:var(--space-xl);">
+                        <h3 style="margin-bottom:var(--space-lg);">Contact Information</h3>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);">
+                            <div class="form-group"><label class="form-label">Phone *</label><input type="tel" class="form-input" id="ngo-phone" placeholder="10-digit number" maxlength="10" required></div>
+                            <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="ngo-email" placeholder="contact@ngo.org" required></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">Website</label><input type="url" class="form-input" id="ngo-website" placeholder="https://www.yourngo.org"></div>
+                        <div class="form-group"><label class="form-label">Full Address *</label><textarea class="form-textarea" id="ngo-address" placeholder="Complete address with landmark..." rows="3" required></textarea></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);">
+                            <div class="form-group"><label class="form-label">City *</label><select class="form-select" id="ngo-city" required><option value="">Select</option><option value="Lucknow">Lucknow</option><option value="Varanasi">Varanasi</option><option value="Kanpur">Kanpur</option><option value="Agra">Agra</option><option value="Prayagraj">Prayagraj</option><option value="Noida">Noida</option><option value="Other">Other</option></select></div>
+                            <div class="form-group"><label class="form-label">State *</label><select class="form-select" id="ngo-state" required><option value="">Select</option><option value="Uttar Pradesh">Uttar Pradesh</option><option value="Delhi">Delhi</option><option value="Bihar">Bihar</option><option value="Madhya Pradesh">Madhya Pradesh</option><option value="Other">Other</option></select></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">Pincode *</label><input type="text" class="form-input" id="ngo-pincode" placeholder="6-digit pincode" maxlength="6" required></div>
+                    </div>
+                    <div style="display:flex;gap:var(--space-md);">
+                        <button type="button" class="btn btn-outline btn-lg" onclick="prevStep(1)">← Back</button>
+                        <button type="button" class="btn btn-primary btn-lg" onclick="nextStep(3)">Next Step →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Focus Areas -->
+                <div class="step-form" id="step-3">
+                    <div class="card" style="padding:var(--space-xl);">
+                        <h3 style="margin-bottom:var(--space-lg);">Focus Areas & Service Radius</h3>
+                        <p style="color:var(--gray-500);margin-bottom:var(--space-lg);">Select all areas your NGO works in:</p>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);margin-bottom:var(--space-xl);">
+                            <label class="form-checkbox"><input type="checkbox" value="Food Distribution"> Food Distribution</label>
+                            <label class="form-checkbox"><input type="checkbox" value="Child Education"> Child Education</label>
+                            <label class="form-checkbox"><input type="checkbox" value="Women Empowerment"> Women Empowerment</label>
+                            <label class="form-checkbox"><input type="checkbox" value="Elderly Care"> Elderly Care</label>
+                            <label class="form-checkbox"><input type="checkbox" value="Clothes Bank"> Clothes Bank</label>
+                            <label class="form-checkbox"><input type="checkbox" value="Disaster Relief"> Disaster Relief</label>
+                            <label class="form-checkbox"><input type="checkbox" value="Healthcare"> Healthcare</label>
+                            <label class="form-checkbox"><input type="checkbox" value="Shelter Home"> Shelter Home</label>
+                            <label class="form-checkbox"><input type="checkbox" value="Skill Development"> Skill Development</label>
+                            <label class="form-checkbox"><input type="checkbox" value="Animal Welfare"> Animal Welfare</label>
+                        </div>
+                        <div class="form-group"><label class="form-label">Service Radius (km) *</label><input type="number" class="form-input" id="service-radius" placeholder="e.g., 20" min="1" max="100" value="20" required><small style="color:var(--gray-500);">How far can you travel to collect donations?</small></div>
+                    </div>
+                    <div style="display:flex;gap:var(--space-md);">
+                        <button type="button" class="btn btn-outline btn-lg" onclick="prevStep(2)">← Back</button>
+                        <button type="button" class="btn btn-primary btn-lg" onclick="nextStep(4)">Next Step →</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Documents -->
+                <div class="step-form" id="step-4">
+                    <div class="card" style="padding:var(--space-xl);">
+                        <h3 style="margin-bottom:var(--space-lg);">Document Upload</h3>
+                        <p style="color:var(--gray-500);margin-bottom:var(--space-lg);">Upload the following documents for verification:</p>
+                        <div class="form-group"><label class="form-label">Registration Certificate *</label><input type="file" class="form-input" id="doc-reg-cert" accept=".pdf,.jpg,.png" required><small style="color:var(--gray-500);">PDF, JPG or PNG</small></div>
+                        <div class="form-group"><label class="form-label">PAN Card *</label><input type="file" class="form-input" id="doc-pan" accept=".pdf,.jpg,.png" required></div>
+                        <div class="form-group"><label class="form-label">80G Certificate (if applicable)</label><input type="file" class="form-input" id="doc-80g" accept=".pdf,.jpg,.png"><small style="color:var(--gray-500);">For tax exemption eligibility</small></div>
+                        <div class="form-group"><label class="form-label">Bank Account Number</label><input type="text" class="form-input" id="bank-account" placeholder="For receiving monetary donations (optional)"></div>
+                        <div class="form-group"><label class="form-label">IFSC Code</label><input type="text" class="form-input" id="ifsc-code" placeholder="e.g., SBIN0001234"></div>
+                    </div>
+                    <div style="display:flex;gap:var(--space-md);">
+                        <button type="button" class="btn btn-outline btn-lg" onclick="prevStep(3)">← Back</button>
+                        <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">Submit for Verification</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2024 AnnaJyoti.</p></div></div></footer>
+
+    <script src="./app.js"></script>
+    <script>
+        let currentStep = 1;
+
+        function updateProgress() {
+            document.querySelectorAll('.progress-step').forEach((el, i) => {
+                el.classList.remove('active', 'completed');
+                if (i + 1 < currentStep) el.classList.add('completed');
+                if (i + 1 === currentStep) el.classList.add('active');
+            });
+            document.getElementById('progress-fill').style.width = ((currentStep - 1) / 3 * 100) + '%';
+            document.querySelectorAll('.step-form').forEach((el, i) => {
+                el.classList.toggle('active', i + 1 === currentStep);
+            });
+        }
+
+        function nextStep(step) {
+            // Validate current step
+            if (step === 2 && (!document.getElementById('ngo-name').value || !document.getElementById('reg-number').value || !document.getElementById('ngo-desc').value)) {
+                toast('Please fill all required fields', 'error'); return;
+            }
+            if (step === 3 && (!document.getElementById('ngo-phone').value || !document.getElementById('ngo-email').value || !document.getElementById('ngo-address').value)) {
+                toast('Please fill all required contact fields', 'error'); return;
+            }
+            if (step === 4) {
+                const focusChecked = document.querySelectorAll('#step-3 input[type="checkbox"]:checked');
+                if (focusChecked.length === 0) { toast('Please select at least one focus area', 'error'); return; }
+            }
+            currentStep = step;
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevStep(step) { currentStep = step; updateProgress(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        document.getElementById('ngo-register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!Auth.isLoggedIn()) { toast('Please login first', 'warn'); window.location.href = '/login.html'; return; }
+            
+            const btn = document.getElementById('submit-btn');
+            setLoading(btn, true);
+
+            const focusAreas = Array.from(document.querySelectorAll('#step-3 input[type="checkbox"]:checked')).map(cb => cb.value);
+
+            const formData = new FormData();
+            formData.append('name', document.getElementById('ngo-name').value.trim());
+            formData.append('registration_type', document.getElementById('reg-type').value);
+            formData.append('registration_number', document.getElementById('reg-number').value.trim());
+            formData.append('description', document.getElementById('ngo-desc').value.trim());
+            formData.append('year_established', document.getElementById('year-established').value);
+            formData.append('phone', document.getElementById('ngo-phone').value.trim());
+            formData.append('email', document.getElementById('ngo-email').value.trim());
+            formData.append('website', document.getElementById('ngo-website').value.trim());
+            formData.append('address', document.getElementById('ngo-address').value.trim());
+            formData.append('city', document.getElementById('ngo-city').value);
+            formData.append('state', document.getElementById('ngo-state').value);
+            formData.append('pincode', document.getElementById('ngo-pincode').value.trim());
+            formData.append('focus_areas', JSON.stringify(focusAreas));
+            formData.append('service_radius', document.getElementById('service-radius').value);
+            formData.append('bank_account', document.getElementById('bank-account').value.trim());
+            formData.append('ifsc_code', document.getElementById('ifsc-code').value.trim());
+
+            const regCert = document.getElementById('doc-reg-cert').files[0];
+            const pan = document.getElementById('doc-pan').files[0];
+            const doc80g = document.getElementById('doc-80g').files[0];
+            
+            if (regCert) formData.append('documents', regCert);
+            if (pan) formData.append('documents', pan);
+            if (doc80g) formData.append('documents', doc80g);
+
+            try {
+                await http.upload('/ngos/register', formData);
+                toast('NGO registration submitted! We will review and verify within 2-3 business days.', 'success');
+                setTimeout(() => { window.location.href = '/ngo-dashboard.html'; }, 2000);
+            } catch (error) {
+                toast(error.message, 'error');
+                setLoading(btn, false);
+            }
+        });
+    </script>
+</body>
+</html>

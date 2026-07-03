@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - AnnaJyoti | Top Donors & Volunteers</title>
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .leaderboard-container { max-width: 900px; margin: 0 auto; padding: var(--space-2xl) 0; }
+        .podium { display: flex; justify-content: center; align-items: flex-end; gap: var(--space-xl); margin: var(--space-2xl) 0; }
+        .podium-item { text-align: center; }
+        .podium-avatar { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; margin: 0 auto var(--space-sm); }
+        .podium-1 { width: 100px; height: 100px; background: linear-gradient(135deg, #FFD700, #FFA500); color: white; font-size: 2.5rem; box-shadow: 0 0 20px rgba(255,215,0,0.4); }
+        .podium-2 { background: linear-gradient(135deg, #C0C0C0, #A8A8A8); color: white; }
+        .podium-3 { background: linear-gradient(135deg, #CD7F32, #A0522D); color: white; }
+        .rank-list { background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-100); overflow: hidden; }
+        .rank-item { display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-lg); border-bottom: 1px solid var(--gray-100); transition: background var(--transition-fast); }
+        .rank-item:hover { background: var(--primary-50); }
+        .rank-number { width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .rank-number.top { background: var(--primary); color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar"><div class="container"><a href="./index.html" class="navbar-brand"><svg width="36" height="36" viewBox="0 0 36 36"><ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/><ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/><path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/></svg><span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span></a><ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./stories.html">Stories</a></li><li><a href="./impact.html">Impact</a></li><li><a href="./leaderboard.html" class="active">Leaderboard</a></li></ul></div></nav>
+
+    <div class="container">
+        <div class="leaderboard-container">
+            <h1 style="text-align:center;">Leaderboard</h1>
+            <p style="text-align:center;color:var(--gray-500);margin-bottom:var(--space-xl);">Celebrating our top contributors</p>
+
+            <!-- Tabs -->
+            <div class="tabs" style="justify-content:center;">
+                <button class="tab active" data-tab="donors">Top Donors</button>
+                <button class="tab" data-tab="volunteers">Top Volunteers</button>
+                <button class="tab" data-tab="ngos">Top NGOs</button>
+            </div>
+
+            <!-- Period Filter -->
+            <div style="display:flex;justify-content:center;gap:var(--space-sm);margin-bottom:var(--space-xl);">
+                <select class="form-select" id="period-filter" style="width:auto;">
+                    <option value="all">All Time</option>
+                    <option value="month">This Month</option>
+                    <option value="week">This Week</option>
+                </select>
+                <select class="form-select" id="city-filter" style="width:auto;">
+                    <option value="">All Cities</option>
+                    <option value="Lucknow">Lucknow</option>
+                    <option value="Varanasi">Varanasi</option>
+                    <option value="Kanpur">Kanpur</option>
+                </select>
+            </div>
+
+            <!-- Podium -->
+            <div class="podium" id="podium">
+                <div class="podium-item">
+                    <div class="podium-avatar podium-2">PS</div>
+                    <strong>Priya Sharma</strong>
+                    <p style="color:var(--gray-500);">🥈 42 Donations</p>
+                </div>
+                <div class="podium-item">
+                    <div class="podium-avatar podium-1">RV</div>
+                    <strong>Rahul Verma</strong>
+                    <p style="color:var(--gray-500);">🥇 67 Donations</p>
+                </div>
+                <div class="podium-item">
+                    <div class="podium-avatar podium-3">MG</div>
+                    <strong>Meera Gupta</strong>
+                    <p style="color:var(--gray-500);">🥉 31 Donations</p>
+                </div>
+            </div>
+
+            <!-- Rank List -->
+            <div class="rank-list" id="rank-list"></div>
+        </div>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2024 AnnaJyoti.</p></div></div></footer>
+
+    <script src="./app.js"></script>
+    <script>
+        const donorData = [
+            { name: 'Rahul Verma', initials: 'RV', donations: 67, city: 'Lucknow', meals: 340 },
+            { name: 'Priya Sharma', initials: 'PS', donations: 42, city: 'Lucknow', meals: 220 },
+            { name: 'Meera Gupta', initials: 'MG', donations: 31, city: 'Varanasi', meals: 165 },
+            { name: 'Amit Singh', initials: 'AS', donations: 28, city: 'Kanpur', meals: 140 },
+            { name: 'Sunita Devi', initials: 'SD', donations: 24, city: 'Agra', meals: 120 },
+            { name: 'Vikram Patel', initials: 'VP', donations: 20, city: 'Lucknow', meals: 100 },
+            { name: 'Anita Kumari', initials: 'AK', donations: 18, city: 'Prayagraj', meals: 90 },
+            { name: 'Rajesh Kumar', initials: 'RK', donations: 15, city: 'Noida', meals: 75 },
+        ];
+
+        function renderRanks(data) {
+            document.getElementById('rank-list').innerHTML = data.map((item, i) => `
+                <div class="rank-item">
+                    <div class="rank-number ${i < 3 ? 'top' : ''}">${i + 1}</div>
+                    <div class="avatar" style="width:45px;height:45px;border-radius:50%;background:var(--primary-100);display:flex;align-items:center;justify-content:center;font-weight:700;">${item.initials}</div>
+                    <div style="flex:1;"><strong>${item.name}</strong><br><small style="color:var(--gray-500);">${item.city} · ${item.meals} meals saved</small></div>
+                    <div style="text-align:right;"><strong style="font-size:1.2rem;color:var(--primary);">${item.donations}</strong><br><small style="color:var(--gray-500);">donations</small></div>
+                </div>
+            `).join('');
+        }
+
+        renderRanks(donorData);
+
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const type = tab.dataset.tab;
+                let data = donorData;
+                if (type === 'volunteers') data = donorData.map(d => ({...d, donations: Math.floor(d.donations * 0.7)}));
+                if (type === 'ngos') data = donorData.map(d => ({...d, donations: Math.floor(d.donations * 3), initials: d.initials.split('').reverse().join('')}));
+                renderRanks(data);
+            });
+        });
+    </script>
+</body>
+</html>

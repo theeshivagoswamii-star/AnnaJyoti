@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AnnaJyoti | Roshni failao, Seva karo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><ellipse cx='18' cy='26' rx='14' ry='5' fill='%23E8A040'/><ellipse cx='18' cy='24' rx='12' ry='4' fill='%23F5B84A'/><path d='M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z' fill='%23E8780A'/></svg>">
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .about-hero { background: linear-gradient(135deg, var(--primary), var(--dark)); color: white; padding: var(--space-3xl) 0; text-align: center; }
+        .about-hero h1 { color: white; font-size: 3rem; }
+        .mission-section { max-width: 800px; margin: 0 auto; padding: var(--space-2xl) 0; }
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); margin: var(--space-2xl) 0; }
+        .value-card { text-align: center; padding: var(--space-2xl); background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-100); transition: all var(--transition-fast); }
+        .value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .value-icon { width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); font-size: 1.8rem; }
+        .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xl); }
+        .team-card { text-align: center; padding: var(--space-xl); background: white; border-radius: var(--radius-lg); border: 1px solid var(--gray-100); }
+        .team-avatar { width: 90px; height: 90px; border-radius: 50%; background: var(--primary-100); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-md); font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .story-timeline { max-width: 700px; margin: 0 auto; }
+        .timeline-item { display: flex; gap: var(--space-xl); padding: var(--space-lg) 0; border-left: 3px solid var(--primary-500); padding-left: var(--space-xl); position: relative; }
+        .timeline-item::before { content: ''; position: absolute; left: -9px; top: 1.5rem; width: 15px; height: 15px; border-radius: 50%; background: var(--primary-500); }
+        @media (max-width: 768px) {
+            .values-grid, .team-grid { grid-template-columns: 1fr; }
+            .about-hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="./index.html" class="navbar-brand">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                    <ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/>
+                    <ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/>
+                    <path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/>
+                </svg>
+                <span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./donate-food.html">Donate</a></li>
+                <li><a href="./ngos.html">NGOs</a></li>
+                <li><a href="./stories.html">Stories</a></li>
+                <li><a href="./impact.html">Impact</a></li>
+                <li><a href="./about.html" class="active">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="./login.html" class="btn btn-outline btn-sm" id="nav-login-btn">Login</a>
+                <a href="./register.html" class="btn btn-primary btn-sm" id="nav-register-btn">Register</a>
+            </div>
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="mobile-nav">
+        <a href="./index.html">Home</a>
+        <a href="./donate-food.html">Donate Food</a>
+        <a href="./about.html" class="active">About</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About AnnaJyoti</h1>
+            <p style="color:rgba(255,255,255,0.85);font-size:1.2rem;max-width:600px;margin:0 auto;">Technology in service of humanity. Connecting donors with verified NGOs to create a hunger-free India.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Mission -->
+        <div class="mission-section">
+            <h2 style="text-align:center;margin-bottom:var(--space-lg);">Our Mission</h2>
+            <p style="text-align:center;color:var(--gray-700);font-size:1.1rem;line-height:1.8;">
+                AnnaJyoti exists to eliminate hunger and reduce waste by creating a seamless connection between those who have surplus and those in need. We believe that no food should go to waste when there are hungry people just kilometers away. Through technology, we make donating as easy as ordering food online.
+            </p>
+        </div>
+
+        <!-- Story -->
+        <div class="section">
+            <h2 style="text-align:center;margin-bottom:var(--space-2xl);">Our Story</h2>
+            <div class="story-timeline">
+                <div class="timeline-item">
+                    <div>
+                        <strong style="color:var(--primary);">The Spark - December 2023</strong>
+                        <p style="color:var(--gray-700);">Our founder witnessed excess food from a wedding being discarded while homeless families slept hungry nearby. This contrast sparked the idea for AnnaJyoti.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div>
+                        <strong style="color:var(--primary);">Launch - January 2024</strong>
+                        <p style="color:var(--gray-700);">AnnaJyoti launched in Lucknow with 5 partner NGOs and 50 registered donors. First donation: 30 meals from a birthday party.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div>
+                        <strong style="color:var(--primary);">Growth - March 2024</strong>
+                        <p style="color:var(--gray-700);">Expanded to 10 cities across Uttar Pradesh. Crossed 1,000 donations and onboarded 50+ NGOs.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div>
+                        <strong style="color:var(--primary);">Today</strong>
+                        <p style="color:var(--gray-700);">Present in 48+ cities with 156 verified NGOs, 2,340 volunteers, and 12,847+ meals saved. Growing every day.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Values -->
+        <div class="section">
+            <h2 style="text-align:center;margin-bottom:var(--space-2xl);">Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon" style="background:var(--primary-100);color:var(--primary);"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Trust First</h3>
+                    <p style="color:var(--gray-500);">Every NGO on our platform is verified through document review. Donors can trust that their contributions reach genuine organizations.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon" style="background:#FFF3E0;color:var(--amber);"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Speed Matters</h3>
+                    <p style="color:var(--gray-500);">Food has limited shelf life. Our platform ensures donations are claimed within 30 minutes and delivered within 2 hours.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon" style="background:#D8F3DC;color:var(--primary-500);"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <h3>Zero Cost</h3>
+                    <p style="color:var(--gray-500);">AnnaJyoti is completely free for donors, NGOs, and volunteers. No fees, no commissions. Service to humanity above all.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Band -->
+        <div class="impact-strip" style="border-radius:var(--radius-xl);margin-bottom:var(--space-2xl);">
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-number">12,847+</div><div class="stat-label">Meals Saved</div></div>
+                <div class="stat-item"><div class="stat-number">156</div><div class="stat-label">Verified NGOs</div></div>
+                <div class="stat-item"><div class="stat-number">2,340</div><div class="stat-label">Volunteers</div></div>
+                <div class="stat-item"><div class="stat-number">48</div><div class="stat-label">Cities</div></div>
+            </div>
+        </div>
+
+        <!-- Team -->
+        <div class="section">
+            <h2 style="text-align:center;margin-bottom:var(--space-2xl);">Our Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">AK</div>
+                    <h4>Amit Kumar</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Founder & CEO</p>
+                    <p style="color:var(--gray-500);font-size:0.85rem;">Ex-Google, IIT Delhi</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">PS</div>
+                    <h4>Priya Sharma</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Head of Operations</p>
+                    <p style="color:var(--gray-500);font-size:0.85rem;">Social sector leader</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">RV</div>
+                    <h4>Rahul Verma</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Tech Lead</p>
+                    <p style="color:var(--gray-500);font-size:0.85rem;">Full-stack developer</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">MG</div>
+                    <h4>Meera Gupta</h4>
+                    <p style="color:var(--gray-500);font-size:0.9rem;">Community Manager</p>
+                    <p style="color:var(--gray-500);font-size:0.85rem;">NGO partnerships</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div style="text-align:center;padding:var(--space-2xl);background:var(--primary-50);border-radius:var(--radius-lg);margin-bottom:var(--space-2xl);">
+            <h2>Join the Movement</h2>
+            <p style="color:var(--gray-500);margin-bottom:var(--space-xl);">Be part of India's largest food donation network.</p>
+            <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;">
+                <a href="./register.html" class="btn btn-primary btn-lg">Join as Donor</a>
+                <a href="./ngo-register.html" class="btn btn-amber btn-lg">Register NGO</a>
+                <a href="./volunteer.html" class="btn btn-outline btn-lg">Become Volunteer</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;">
+                        <span style="font-family:var(--font-heading);font-size:1.25rem;font-weight:800;color:white;">
+                            <span style="color:#52B788;">Anna</span><span style="color:#E8A040;">Jyoti</span>
+                        </span>
+                    </div>
+                    <p>Connecting donors with verified NGOs across India. Zero waste. Zero hunger.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="./about.html">About Us</a>
+                    <a href="./how-it-works.html">How It Works</a>
+                    <a href="./impact.html">Our Impact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Involved</h4>
+                    <a href="./donate-food.html">Donate Food</a>
+                    <a href="./volunteer.html">Volunteer</a>
+                    <a href="./ngo-register.html">Register NGO</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="./contact.html">Contact Us</a>
+                    <a href="./faq.html">FAQ</a>
+                    <a href="./privacy.html">Privacy Policy</a>
+                    <a href="./terms.html">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AnnaJyoti. All rights reserved. Made with ❤️ in India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+</body>
+</html>

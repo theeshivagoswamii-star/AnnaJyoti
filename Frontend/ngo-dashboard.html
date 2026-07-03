@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Dashboard - AnnaJyoti | Roshni failao, Seva karo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><ellipse cx='18' cy='26' rx='14' ry='5' fill='%23E8A040'/><ellipse cx='18' cy='24' rx='12' ry='4' fill='%23F5B84A'/><path d='M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z' fill='%23E8780A'/></svg>">
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .dash-layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 72px); }
+        .dash-sidebar { background: white; border-right: 1px solid var(--gray-100); padding: var(--space-lg); position: sticky; top: 72px; height: calc(100vh - 72px); overflow-y: auto; }
+        .dash-sidebar .nav-item { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-lg); border-radius: var(--radius-md); color: var(--gray-700); font-weight: 500; margin-bottom: var(--space-xs); transition: all var(--transition-fast); cursor: pointer; text-decoration: none; border: none; background: none; width: 100%; font-size: 0.95rem; }
+        .dash-sidebar .nav-item:hover, .dash-sidebar .nav-item.active { background: var(--primary-50); color: var(--primary); }
+        .dash-sidebar .nav-item i { width: 20px; text-align: center; }
+        .dash-main { background: var(--primary-50); padding: var(--space-xl); }
+        .verification-banner { background: linear-gradient(135deg, var(--amber), var(--saffron)); color: white; border-radius: var(--radius-lg); padding: var(--space-lg) var(--space-xl); margin-bottom: var(--space-xl); display: flex; align-items: center; justify-content: space-between; }
+        .verification-banner.verified { background: linear-gradient(135deg, var(--primary-500), var(--primary)); }
+        .stats-grid-dash { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); margin-bottom: var(--space-xl); }
+        .stat-card-dash { background: white; border-radius: var(--radius-lg); padding: var(--space-xl); border: 1px solid var(--gray-100); }
+        .stat-card-dash .stat-value { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--primary); }
+        .stat-card-dash .stat-label { color: var(--gray-500); font-size: 0.9rem; margin-top: var(--space-xs); }
+        .donation-list-item { display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-lg); background: white; border-radius: var(--radius-md); margin-bottom: var(--space-md); border: 1px solid var(--gray-100); }
+        .donation-list-item .d-icon { width: 50px; height: 50px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+        @media (max-width: 960px) {
+            .dash-layout { grid-template-columns: 1fr; }
+            .dash-sidebar { display: none; position: fixed; z-index: 999; width: 260px; left: 0; top: 72px; bottom: 0; box-shadow: var(--shadow-xl); }
+            .dash-sidebar.mobile-open { display: block; }
+            .stats-grid-dash { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="./index.html" class="navbar-brand">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                    <ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/>
+                    <path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/>
+                </svg>
+                <span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span>
+            </a>
+            <div class="nav-actions">
+                <div class="user-menu" id="user-menu">
+                    <div class="avatar avatar-btn" id="user-avatar" style="cursor:pointer;">N</div>
+                    <div class="dropdown">
+                        <div style="padding:0.75rem 1rem;border-bottom:1px solid var(--gray-100);"><strong id="user-name-display">NGO</strong></div>
+                        <button id="nav-logout-btn-dash"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                    </div>
+                </div>
+                <button class="mobile-toggle mobile-sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dash-layout">
+        <!-- Sidebar -->
+        <div class="dash-sidebar" id="dash-sidebar">
+            <div style="padding-bottom:var(--space-lg);margin-bottom:var(--space-lg);border-bottom:1px solid var(--gray-100);">
+                <strong style="color:var(--gray-500);font-size:0.8rem;text-transform:uppercase;">NGO Menu</strong>
+            </div>
+            <a href="./ngo-dashboard.html" class="nav-item active"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+            <a href="#available-donations" class="nav-item"><i class="fa-solid fa-gift"></i> Available Donations</a>
+            <a href="#my-claims" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> My Claims</a>
+            <a href="#pickups" class="nav-item"><i class="fa-solid fa-truck"></i> Pickups</a>
+            <a href="#analytics" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+            <div style="padding:var(--space-lg) 0;border-top:1px solid var(--gray-100);margin-top:var(--space-lg);">
+                <a href="#profile" class="nav-item"><i class="fa-solid fa-building-columns"></i> Profile</a>
+                <a href="#documents" class="nav-item"><i class="fa-solid fa-file-lines"></i> Documents</a>
+                <button class="nav-item" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dash-main">
+            <!-- Verification Banner -->
+            <div class="verification-banner verified" id="verification-banner">
+                <div>
+                    <strong><i class="fa-solid fa-circle-check"></i> Verified NGO</strong>
+                    <p style="color:rgba(255,255,255,0.9);margin-bottom:0;font-size:0.9rem;">Your NGO is verified and visible to donors</p>
+                </div>
+                <span class="badge" style="background:rgba(255,255,255,0.2);color:white;">Active since Jan 2024</span>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid-dash">
+                <div class="stat-card-dash">
+                    <div class="stat-value" id="stat-claimed">1,200</div>
+                    <div class="stat-label">Total Claimed</div>
+                </div>
+                <div class="stat-card-dash">
+                    <div class="stat-value" style="color:var(--primary-500);" id="stat-received">1,150</div>
+                    <div class="stat-label">Delivered</div>
+                </div>
+                <div class="stat-card-dash">
+                    <div class="stat-value" style="color:var(--amber);" id="stat-active">8</div>
+                    <div class="stat-label">Active Pickups</div>
+                </div>
+                <div class="stat-card-dash">
+                    <div class="stat-value" style="color:var(--info);" id="stat-kg">2,450</div>
+                    <div class="stat-label">kg Received</div>
+                </div>
+            </div>
+
+            <!-- Available Donations -->
+            <div style="margin-bottom:var(--space-xl);" id="available-donations">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-lg);">
+                    <h3>Available Donations Near You</h3>
+                    <select class="form-select" style="width:auto;" id="city-filter-dash">
+                        <option value="Lucknow">Lucknow</option>
+                        <option value="All">All Cities</option>
+                    </select>
+                </div>
+                <div id="available-donations-list">
+                    <div class="donation-list-item">
+                        <div class="d-icon" style="background:var(--primary-100);color:var(--primary);"><i class="fa-solid fa-bowl-food"></i></div>
+                        <div style="flex:1;">
+                            <strong>Fresh Vegetable Biryani - 20 servings</strong>
+                            <p style="color:var(--gray-500);font-size:0.85rem;margin-bottom:0;">Gomti Nagar, Lucknow · Expires in 3 hours</p>
+                        </div>
+                        <span class="badge badge-red">Urgent</span>
+                        <button class="btn btn-primary btn-sm" onclick="claimDonation(1)">Claim</button>
+                    </div>
+                    <div class="donation-list-item">
+                        <div class="d-icon" style="background:#FFF3E0;color:var(--amber);"><i class="fa-solid fa-shirt"></i></div>
+                        <div style="flex:1;">
+                            <strong>Winter Clothes Bundle - 50 pieces</strong>
+                            <p style="color:var(--gray-500);font-size:0.85rem;margin-bottom:0;">Aliganj, Lucknow · Posted 30 min ago</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="claimDonation(2)">Claim</button>
+                    </div>
+                    <div class="donation-list-item">
+                        <div class="d-icon" style="background:#E3F0FF;color:var(--info);"><i class="fa-solid fa-book"></i></div>
+                        <div style="flex:1;">
+                            <strong>School Books - 100 books</strong>
+                            <p style="color:var(--gray-500);font-size:0.85rem;margin-bottom:0;">Hazratganj, Lucknow · Posted 1 hour ago</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="claimDonation(3)">Claim</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Pickups -->
+            <div style="margin-bottom:var(--space-xl);" id="pickups">
+                <h3 style="margin-bottom:var(--space-lg);">Pending Pickups</h3>
+                <div class="card">
+                    <div style="overflow-x:auto;">
+                        <table class="dash-table">
+                            <thead>
+                                <tr><th>ID</th><th>Donation</th><th>Volunteer</th><th>Scheduled</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#P-089</td><td>Food - 15 servings</td>
+                                    <td>Rahul Verma</td><td>Today, 6:00 PM</td>
+                                    <td><span class="badge badge-blue">In Transit</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#P-088</td><td>Clothes - 30 pieces</td>
+                                    <td>Anita Singh</td><td>Today, 4:30 PM</td>
+                                    <td><span class="badge badge-amber">Assigned</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#P-087</td><td>Books - 50 books</td>
+                                    <td>Pending</td><td>Tomorrow, 10:00 AM</td>
+                                    <td><span class="badge badge-gray">Pending</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact Stats -->
+            <div id="analytics">
+                <h3 style="margin-bottom:var(--space-lg);">NGO Impact</h3>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-lg);">
+                    <div class="card" style="text-align:center;padding:var(--space-xl);">
+                        <div style="font-size:2.5rem;color:var(--primary-500);margin-bottom:var(--space-sm);">👥</div>
+                        <div class="stat-value" style="font-size:1.5rem;">5,200</div>
+                        <div class="stat-label">People Served</div>
+                    </div>
+                    <div class="card" style="text-align:center;padding:var(--space-xl);">
+                        <div style="font-size:2.5rem;color:var(--amber);margin-bottom:var(--space-sm);">⭐</div>
+                        <div class="stat-value" style="font-size:1.5rem;color:var(--amber);">4.8</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="card" style="text-align:center;padding:var(--space-xl);">
+                        <div style="font-size:2.5rem;color:var(--info);margin-bottom:var(--space-sm);">🤝</div>
+                        <div class="stat-value" style="font-size:1.5rem;color:var(--info);">45</div>
+                        <div class="stat-label">Active Volunteers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+    <script>
+        // Auth check
+        if (!Auth.isLoggedIn()) {
+            window.location.href = '/login.html?redirect=/ngo-dashboard.html';
+        }
+
+        var user = Auth.getUser();
+        if (user) {
+            document.getElementById('user-avatar').textContent = (user.name || 'N').charAt(0).toUpperCase();
+            document.getElementById('user-name-display').textContent = user.name || 'NGO Coordinator';
+        }
+
+        // Logout
+        document.getElementById('nav-logout-btn-dash').addEventListener('click', function(e) {
+            e.preventDefault();
+            Auth.logout();
+        });
+
+        // User menu dropdown
+        var avatarBtn = document.getElementById('user-avatar');
+        var dropdown = document.querySelector('#user-menu .dropdown');
+        if (avatarBtn && dropdown) {
+            avatarBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdown.classList.toggle('show');
+            });
+            document.addEventListener('click', function() {
+                dropdown.classList.remove('show');
+            });
+        }
+
+        // Mobile sidebar
+        var sidebarToggle = document.querySelector('.mobile-sidebar-toggle');
+        var sidebar = document.getElementById('dash-sidebar');
+        if (sidebarToggle && sidebar) {
+            sidebarToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('mobile-open');
+            });
+            document.querySelector('.dash-main').addEventListener('click', function() {
+                sidebar.classList.remove('mobile-open');
+            });
+        }
+
+        // Sidebar nav
+        document.querySelectorAll('.dash-sidebar .nav-item').forEach(function(item) {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.dash-sidebar .nav-item').forEach(function(i) {
+                    i.classList.remove('active');
+                });
+                this.classList.add('active');
+                if (window.innerWidth <= 960) {
+                    sidebar.classList.remove('mobile-open');
+                }
+            });
+        });
+
+        // Claim donation
+        function claimDonation(donationId) {
+            if (!Auth.isLoggedIn()) {
+                toast('Please login first', 'warn');
+                return;
+            }
+            
+            http.post('/donations/' + donationId + '/claim', {})
+                .then(function(data) {
+                    toast('Donation claimed successfully!', 'success');
+                    // Remove from list
+                    var items = document.querySelectorAll('.donation-list-item');
+                    items.forEach(function(item) {
+                        var btn = item.querySelector('button');
+                        if (btn && btn.textContent === 'Claim') {
+                            btn.textContent = 'Claimed';
+                            btn.disabled = true;
+                            btn.classList.remove('btn-primary');
+                            btn.classList.add('btn-ghost');
+                        }
+                    });
+                })
+                .catch(function(error) {
+                    toast(error.message || 'Failed to claim donation', 'error');
+                });
+        }
+
+        // Load dashboard stats
+        function loadNgoDashboard() {
+            try {
+                http.get('/ngos/dashboard').then(function(data) {
+                    if (data) {
+                        document.getElementById('stat-claimed').textContent = formatCount(data.totalClaimed || 1200);
+                        document.getElementById('stat-received').textContent = formatCount(data.delivered || 1150);
+                        document.getElementById('stat-active').textContent = data.activePickups || 8;
+                        document.getElementById('stat-kg').textContent = formatCount(data.kgReceived || 2450);
+                    }
+                }).catch(function() {
+                    console.log('Dashboard data will load when backend is connected');
+                });
+            } catch(e) {}
+        }
+
+        loadNgoDashboard();
+    </script>
+</body>
+</html>

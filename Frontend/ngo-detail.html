@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Details - AnnaJyoti</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><ellipse cx='18' cy='26' rx='14' ry='5' fill='%23E8A040'/><ellipse cx='18' cy='24' rx='12' ry='4' fill='%23F5B84A'/><path d='M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z' fill='%23E8780A'/></svg>">
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .ngo-hero { background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%); color: white; padding: var(--space-2xl) 0; border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+        .ngo-profile { display: flex; gap: var(--space-xl); align-items: center; }
+        .ngo-avatar { width: 100px; height: 100px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+        .ngo-detail-layout { display: grid; grid-template-columns: 1fr 350px; gap: var(--space-xl); padding: var(--space-2xl) 0; }
+        .info-card { background: white; border-radius: var(--radius-lg); padding: var(--space-xl); border: 1px solid var(--gray-100); margin-bottom: var(--space-lg); }
+        .info-card h3 { margin-bottom: var(--space-md); }
+        .info-item { display: flex; gap: var(--space-sm); padding: var(--space-sm) 0; font-size: 0.9rem; }
+        .info-item i { color: var(--primary-500); width: 20px; flex-shrink: 0; }
+        @media (max-width: 960px) { .ngo-detail-layout { grid-template-columns: 1fr; } .ngo-profile { flex-direction: column; text-align: center; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="./index.html" class="navbar-brand"><svg width="36" height="36" viewBox="0 0 36 36"><ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/><ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/><path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/></svg><span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span></a>
+            <ul class="nav-links"><li><a href="./index.html">Home</a></li><li><a href="./donate-food.html">Donate</a></li><li><a href="./ngos.html" class="active">NGOs</a></li><li><a href="./stories.html">Stories</a></li><li><a href="./impact.html">Impact</a></li></ul>
+        </div>
+    </nav>
+
+    <!-- NGO Hero -->
+    <div class="ngo-hero" id="ngo-hero">
+        <div class="container">
+            <div class="ngo-profile">
+                <div class="ngo-avatar"><i class="fa-solid fa-heart"></i></div>
+                <div>
+                    <h1 style="color:white;margin-bottom:0.5rem;" id="ngo-name">Hope Foundation</h1>
+                    <p style="color:rgba(255,255,255,0.8);"><i class="fa-solid fa-location-dot"></i> <span id="ngo-city">Lucknow</span>, <span id="ngo-state">Uttar Pradesh</span> &nbsp;|&nbsp; <span class="badge badge-verified" style="background:rgba(255,255,255,0.2);color:white;">Verified NGO</span></p>
+                    <div style="display:flex;gap:var(--space-lg);margin-top:var(--space-md);flex-wrap:wrap;" id="ngo-stats"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="ngo-detail-layout">
+            <div>
+                <div class="info-card"><h3>About</h3><p id="ngo-description" style="color:var(--gray-500);"></p></div>
+                <div class="info-card"><h3>Focus Areas</h3><div class="focus-tags" id="ngo-focus"></div></div>
+                <div class="info-card"><h3>Recent Donations Received</h3><div id="recent-donations"><p style="color:var(--gray-500);">Loading...</p></div></div>
+            </div>
+            <div>
+                <div class="info-card"><h3>Contact Information</h3>
+                    <div class="info-item"><i class="fa-solid fa-phone"></i><span id="ngo-phone">+91-9876543210</span></div>
+                    <div class="info-item"><i class="fa-solid fa-envelope"></i><span id="ngo-email">contact@hopefoundation.org</span></div>
+                    <div class="info-item"><i class="fa-solid fa-globe"></i><span id="ngo-website">www.hopefoundation.org</span></div>
+                    <div class="info-item"><i class="fa-solid fa-map-marker-alt"></i><span id="ngo-address">123, Civil Lines, Lucknow - 226001</span></div>
+                </div>
+                <div class="info-card" style="background:var(--primary-50);border-color:var(--primary-500);text-align:center;">
+                    <h3>Want to Donate?</h3>
+                    <p style="color:var(--gray-500);margin-bottom:var(--space-md);">Your donation can help this NGO serve more people.</p>
+                    <a href="./donate-food.html" class="btn btn-primary btn-block">Donate Now</a>
+                </div>
+                <div class="info-card"><h3>Coordinator</h3>
+                    <div style="display:flex;align-items:center;gap:var(--space-md);">
+                        <div style="width:50px;height:50px;border-radius:50%;background:var(--primary-100);display:flex;align-items:center;justify-content:center;font-weight:700;">AK</div>
+                        <div><strong>Amit Kumar</strong><p style="color:var(--gray-500);font-size:0.85rem;margin-bottom:0;">NGO Coordinator</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2024 AnnaJyoti.</p></div></div></footer>
+
+    <script src="./app.js"></script>
+    <script>
+        const ngoId = getQueryParam('id') || 1;
+
+        const ngoData = {
+            1: { name:'Hope Foundation', city:'Lucknow', state:'Uttar Pradesh', rating:4.8, donations:1200, volunteers:45, description:'Hope Foundation has been working for underprivileged communities since 2015. We focus on food distribution, child education, and women empowerment. Our team of dedicated volunteers ensures that every donation reaches those who need it most.', focus:['Food Distribution','Child Education','Women Empowerment','Skill Development'], phone:'+91-9876543210', email:'contact@hopefoundation.org', website:'www.hopefoundation.org', address:'123, Civil Lines, Lucknow - 226001' },
+            2: { name:'Helping Hands Varanasi', city:'Varanasi', state:'Uttar Pradesh', rating:4.7, donations:850, volunteers:32, description:'Dedicated to serving the elderly and homeless in Varanasi. We rescue surplus food, run a clothes bank, and provide shelter to those in need.', focus:['Elderly Care','Food Rescue','Clothes Bank','Shelter'], phone:'+91-8765432109', email:'info@helpinghands.org', website:'www.helpinghandsvns.org', address:'45, Assi Ghat, Varanasi - 221005' }
+        };
+
+        function loadNGO() {
+            const ngo = ngoData[ngoId] || ngoData[1];
+            document.getElementById('ngo-name').textContent = ngo.name;
+            document.getElementById('ngo-city').textContent = ngo.city;
+            document.getElementById('ngo-state').textContent = ngo.state;
+            document.getElementById('ngo-description').textContent = ngo.description;
+            document.getElementById('ngo-phone').textContent = ngo.phone;
+            document.getElementById('ngo-email').textContent = ngo.email;
+            document.getElementById('ngo-website').textContent = ngo.website;
+            document.getElementById('ngo-address').textContent = ngo.address;
+            
+            document.getElementById('ngo-stats').innerHTML = `
+                <div><strong style="font-size:1.5rem;color:var(--primary-500);">${formatCount(ngo.donations)}+</strong><br><small>Donations</small></div>
+                <div><strong style="font-size:1.5rem;color:var(--amber);"><i class="fa-solid fa-star"></i> ${ngo.rating}</strong><br><small>Rating</small></div>
+                <div><strong style="font-size:1.5rem;color:var(--primary-500);">${ngo.volunteers}</strong><br><small>Volunteers</small></div>
+            `;
+            
+            document.getElementById('ngo-focus').innerHTML = ngo.focus.map(f => `<span class="focus-tag">${f}</span>`).join('');
+            
+            document.getElementById('recent-donations').innerHTML = `
+                <div style="display:flex;justify-content:space-between;padding:0.75rem 0;border-bottom:1px solid var(--gray-100);"><span>🍚 Home cooked food - 20 servings</span><span class="badge badge-delivered">Delivered</span></div>
+                <div style="display:flex;justify-content:space-between;padding:0.75rem 0;border-bottom:1px solid var(--gray-100);"><span>👕 Winter clothes - 50 pieces</span><span class="badge badge-delivered">Delivered</span></div>
+                <div style="display:flex;justify-content:space-between;padding:0.75rem 0;"><span>📚 School books - 100 books</span><span class="badge badge-claimed">Claimed</span></div>
+            `;
+        }
+
+        loadNGO();
+    </script>
+</body>
+</html>

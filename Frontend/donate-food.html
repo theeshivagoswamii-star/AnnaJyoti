@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Food - AnnaJyoti | Roshni failao, Seva karo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><ellipse cx='18' cy='26' rx='14' ry='5' fill='%23E8A040'/><ellipse cx='18' cy='24' rx='12' ry='4' fill='%23F5B84A'/><path d='M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z' fill='%23E8780A'/><path d='M18 11 C16 15 15 18 16 22 C17 24 18 26 18 26 C18 26 19 24 20 22 C21 18 20 15 18 11Z' fill='%23FAC030'/><path d='M18 13 C17 16 17 19 17.5 22 C17.8 24 18 25 18 25 C18 25 18.2 24 18.5 22 C19 19 19 16 18 13Z' fill='%23FFF0A0'/></svg>">
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .donate-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: var(--space-xl);
+            padding: var(--space-2xl) 0;
+        }
+        .food-type-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+        .food-type-card {
+            border: 2px solid var(--gray-100);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .food-type-card:hover {
+            border-color: var(--primary-500);
+            background: var(--primary-50);
+        }
+        .food-type-card.selected {
+            border-color: var(--primary);
+            background: var(--primary-50);
+            box-shadow: 0 0 0 3px rgba(26,58,42,0.1);
+        }
+        .food-type-card i {
+            font-size: 2rem;
+            color: var(--primary-500);
+            margin-bottom: var(--space-sm);
+            display: block;
+        }
+        .food-type-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+        .food-type-card p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-bottom: 0;
+        }
+        .image-upload-area {
+            border: 2px dashed var(--gray-100);
+            border-radius: var(--radius-md);
+            padding: var(--space-xl);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            background: var(--primary-50);
+        }
+        .image-upload-area:hover {
+            border-color: var(--primary-500);
+            background: var(--primary-50);
+        }
+        .image-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+        .image-preview-item {
+            position: relative;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .image-preview-item .remove-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--danger);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+        .urgent-toggle {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        .toggle-switch {
+            position: relative;
+            width: 52px;
+            height: 28px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gray-100);
+            border-radius: 28px;
+            transition: all var(--transition-fast);
+        }
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: all var(--transition-fast);
+        }
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--danger);
+        }
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(24px);
+        }
+        .sidebar-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            border: 1px solid var(--gray-100);
+            margin-bottom: var(--space-lg);
+        }
+        .sidebar-card h4 {
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        .tip-item {
+            display: flex;
+            gap: var(--space-sm);
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 0.9rem;
+        }
+        .tip-item:last-child {
+            border-bottom: none;
+        }
+        .tip-item i {
+            color: var(--primary-500);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        @media (max-width: 960px) {
+            .donate-layout {
+                grid-template-columns: 1fr;
+            }
+            .food-type-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .food-type-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="./index.html" class="navbar-brand">
+                <svg width="36" height="36" viewBox="0 0 36 36">
+                    <ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/>
+                    <ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/>
+                    <path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/>
+                    <path d="M18 11 C16 15 15 18 16 22 C17 24 18 26 18 26 C18 26 19 24 20 22 C21 18 20 15 18 11Z" fill="#FAC030"/>
+                    <path d="M18 13 C17 16 17 19 17.5 22 C17.8 24 18 25 18 25 C18 25 18.2 24 18.5 22 C19 19 19 16 18 13Z" fill="#FFF0A0"/>
+                </svg>
+                <span class="logo-text"><span style="color:#1A3A2A">Anna</span><span style="color:#C45C00">Jyoti</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./donate-food.html" class="active">Donate</a></li>
+                <li><a href="./ngos.html">NGOs</a></li>
+                <li><a href="./stories.html">Stories</a></li>
+                <li><a href="./impact.html">Impact</a></li>
+                <li><a href="./about.html">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="./login.html" class="btn btn-outline btn-sm" id="nav-login-btn">Login</a>
+                <a href="./register.html" class="btn btn-primary btn-sm" id="nav-register-btn">Register</a>
+                <div class="user-menu" id="user-menu" style="display:none;">
+                    <div class="avatar avatar-btn" id="user-avatar" style="cursor:pointer;">U</div>
+                    <div class="dropdown">
+                        <div style="padding:0.75rem 1rem;border-bottom:1px solid var(--gray-100);"><strong id="user-name">User</strong></div>
+                        <a href="./donor-dashboard.html" id="dashboard-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                        <a href="./donor-dashboard.html#settings"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr style="margin:0.5rem 0;border-color:var(--gray-100);">
+                        <button id="nav-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                    </div>
+                </div>
+                <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-nav">
+        <a href="./index.html">Home</a>
+        <a href="./donate-food.html" class="active">Donate Food</a>
+        <a href="./donate-items.html">Donate Items</a>
+        <a href="./ngos.html">NGOs</a>
+        <a href="./stories.html">Stories</a>
+        <a href="./impact.html">Impact</a>
+        <a href="./about.html">About</a>
+    </div>
+
+    <div class="container">
+        <div style="padding: var(--space-xl) 0;">
+            <a href="./index.html" style="color:var(--gray-500);"><i class="fa-solid fa-arrow-left"></i> Back</a>
+            <h1 style="margin-top:var(--space-md);">Donate Food</h1>
+            <p style="color:var(--gray-500);">Share surplus food with those in need. Every meal counts.</p>
+        </div>
+
+        <div class="donate-layout">
+            <!-- Main Form -->
+            <div>
+                <form id="food-donation-form">
+                    <!-- Food Type Selection -->
+                    <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);">
+                        <h3 style="margin-bottom:var(--space-lg);">What type of food are you donating?</h3>
+                        <div class="food-type-grid">
+                            <div class="food-type-card selected" data-type="food_home">
+                                <i class="fa-solid fa-house"></i>
+                                <h4>Home Cooked</h4>
+                                <p>Extra food from home</p>
+                            </div>
+                            <div class="food-type-card" data-type="food_restaurant">
+                                <i class="fa-solid fa-utensils"></i>
+                                <h4>Restaurant</h4>
+                                <p>Surplus from restaurant</p>
+                            </div>
+                            <div class="food-type-card" data-type="food_event">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                <h4>Event / Party</h4>
+                                <p>Leftover from events</p>
+                            </div>
+                            <div class="food-type-card" data-type="food_wedding">
+                                <i class="fa-solid fa-ring"></i>
+                                <h4>Wedding</h4>
+                                <p>Catering surplus</p>
+                            </div>
+                        </div>
+                        <input type="hidden" id="food-type" name="category" value="food_home">
+                    </div>
+
+                    <!-- Food Details -->
+                    <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);">
+                        <h3 style="margin-bottom:var(--space-lg);">Food Details</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Title *</label>
+                            <input type="text" class="form-input" id="food-title" placeholder="e.g., Fresh vegetable biryani for 20 people" required>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);">
+                            <div class="form-group">
+                                <label class="form-label">Number of Servings *</label>
+                                <input type="number" class="form-input" id="servings" placeholder="e.g., 20" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Approximate Weight (kg)</label>
+                                <input type="number" class="form-input" id="weight" placeholder="e.g., 5" min="0" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-textarea" id="food-description" placeholder="Describe the food items, packaging, any special instructions..." rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Expiry Date & Time *</label>
+                            <input type="datetime-local" class="form-input" id="expiry-time" required>
+                            <small style="color:var(--gray-500);">When does this food need to be consumed by?</small>
+                        </div>
+
+                        <div class="urgent-toggle" style="padding:var(--space-lg);background:var(--primary-50);border-radius:var(--radius-md);">
+                            <div>
+                                <strong style="display:block;margin-bottom:4px;">Mark as Urgent</strong>
+                                <small style="color:var(--gray-500);">This food needs immediate pickup</small>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="is-urgent">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Photo Upload -->
+                    <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);">
+                        <h3 style="margin-bottom:var(--space-lg);">Add Photos</h3>
+                        <p style="color:var(--gray-500);margin-bottom:var(--space-md);">Upload up to 5 photos of the food. Clear photos help NGOs claim faster.</p>
+                        
+                        <div class="image-upload-area" id="image-upload-area">
+                            <input type="file" id="image-input" accept="image/*" multiple style="display:none;">
+                            <i class="fa-solid fa-cloud-arrow-up" style="font-size:2rem;color:var(--primary-500);display:block;margin-bottom:var(--space-sm);"></i>
+                            <strong>Click to upload photos</strong>
+                            <p style="color:var(--gray-500);font-size:0.85rem;">JPG, PNG or WebP. Max 5 photos.</p>
+                        </div>
+                        <div class="image-preview-grid" id="image-preview-grid"></div>
+                    </div>
+
+                    <!-- Pickup Address -->
+                    <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);">
+                        <h3 style="margin-bottom:var(--space-lg);">Pickup Address</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Full Address *</label>
+                            <textarea class="form-textarea" id="pickup-address" placeholder="House/flat no., street, landmark..." rows="3" required></textarea>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);">
+                            <div class="form-group">
+                                <label class="form-label">City *</label>
+                                <select class="form-select" id="city" required>
+                                    <option value="">Select city</option>
+                                    <option value="Lucknow">Lucknow</option>
+                                    <option value="Varanasi">Varanasi</option>
+                                    <option value="Kanpur">Kanpur</option>
+                                    <option value="Agra">Agra</option>
+                                    <option value="Prayagraj">Prayagraj</option>
+                                    <option value="Gorakhpur">Gorakhpur</option>
+                                    <option value="Noida">Noida</option>
+                                    <option value="Ghaziabad">Ghaziabad</option>
+                                    <option value="Meerut">Meerut</option>
+                                    <option value="Bareilly">Bareilly</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">State *</label>
+                                <select class="form-select" id="state" required>
+                                    <option value="">Select state</option>
+                                    <option value="Uttar Pradesh" selected>Uttar Pradesh</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Bihar">Bihar</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Pincode *</label>
+                            <input type="text" class="form-input" id="pincode" placeholder="e.g., 226001" maxlength="6" required>
+                        </div>
+
+                        <button type="button" class="btn btn-outline" onclick="detectLocation()">
+                            <i class="fa-solid fa-location-crosshairs"></i> Detect My Location
+                        </button>
+                        <input type="hidden" id="pickup-lat">
+                        <input type="hidden" id="pickup-lng">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-xl btn-block" id="submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Donation
+                    </button>
+                </form>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h4><i class="fa-solid fa-lightbulb" style="color:var(--amber);"></i> Tips for Donors</h4>
+                    <div class="tip-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Ensure food is fresh and hygienically packed</span>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Mention accurate serving size for better matching</span>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Add clear photos to help NGOs assess quickly</span>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Set realistic expiry time for safe consumption</span>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Mark urgent if food needs pickup within 2 hours</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card" style="background:var(--primary);color:white;">
+                    <h4 style="color:white;"><i class="fa-solid fa-clock"></i> Average Response Time</h4>
+                    <div style="font-size:2.5rem;font-weight:800;color:var(--primary-500);margin:var(--space-md) 0;">
+                        15-30 min
+                    </div>
+                    <p style="color:rgba(255,255,255,0.8);font-size:0.9rem;margin-bottom:0;">
+                        Most food donations are claimed within 30 minutes by nearby verified NGOs.
+                    </p>
+                </div>
+
+                <div class="sidebar-card">
+                    <h4><i class="fa-solid fa-shield-halved"></i> Safety First</h4>
+                    <p style="font-size:0.9rem;color:var(--gray-500);margin-bottom:0;">
+                        All NGOs are verified. Our volunteers follow food safety protocols. Your donation reaches those in need safely and quickly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;">
+                        <svg width="36" height="36" viewBox="0 0 36 36">
+                            <ellipse cx="18" cy="26" rx="14" ry="5" fill="#E8A040"/>
+                            <ellipse cx="18" cy="24" rx="12" ry="4" fill="#F5B84A"/>
+                            <path d="M18 8 C15 13 12 17 13 22 C14 25 16 27 18 27 C20 27 22 25 23 22 C24 17 21 13 18 8Z" fill="#E8780A"/>
+                        </svg>
+                        <span style="font-family:var(--font-heading);font-size:1.25rem;font-weight:800;color:white;"><span style="color:#52B788;">Anna</span><span style="color:#E8A040;">Jyoti</span></span>
+                    </div>
+                    <p>Connecting donors with verified NGOs across India. Zero waste. Zero hunger.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="./about.html">About Us</a>
+                    <a href="./how-it-works.html">How It Works</a>
+                    <a href="./impact.html">Our Impact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Involved</h4>
+                    <a href="./donate-food.html">Donate Food</a>
+                    <a href="./donate-items.html">Donate Items</a>
+                    <a href="./volunteer.html">Volunteer</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="./contact.html">Contact Us</a>
+                    <a href="./faq.html">FAQ</a>
+                    <a href="./privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AnnaJyoti. Made with ❤️ in India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+    <script>
+        // Food type selection
+        document.querySelectorAll('.food-type-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.food-type-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                document.getElementById('food-type').value = card.dataset.type;
+            });
+        });
+
+        // Image upload
+        const imageInput = document.getElementById('image-input');
+        const imageUploadArea = document.getElementById('image-upload-area');
+        const imagePreviewGrid = document.getElementById('image-preview-grid');
+        let selectedImages = [];
+
+        imageUploadArea.addEventListener('click', () => imageInput.click());
+
+        imageInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            
+            if (selectedImages.length + files.length > 5) {
+                toast('Maximum 5 photos allowed', 'error');
+                return;
+            }
+
+            files.forEach(file => {
+                if (!file.type.startsWith('image/')) {
+                    toast('Please select only image files', 'error');
+                    return;
+                }
+                
+                if (file.size > 5 * 1024 * 1024) {
+                    toast('Each image must be less than 5MB', 'error');
+                    return;
+                }
+
+                selectedImages.push(file);
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const previewItem = document.createElement('div');
+                    previewItem.className = 'image-preview-item';
+                    previewItem.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview">
+                        <button class="remove-btn" data-index="${selectedImages.length - 1}">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    `;
+                    imagePreviewGrid.appendChild(previewItem);
+
+                    previewItem.querySelector('.remove-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const index = parseInt(e.currentTarget.dataset.index);
+                        selectedImages.splice(index, 1);
+                        previewItem.remove();
+                        updatePreviewIndices();
+                    });
+                };
+                reader.readAsDataURL(file);
+            });
+
+            imageInput.value = '';
+        });
+
+        function updatePreviewIndices() {
+            document.querySelectorAll('.image-preview-item .remove-btn').forEach((btn, i) => {
+                btn.dataset.index = i;
+            });
+        }
+
+        // Detect location
+        async function detectLocation() {
+            try {
+                const location = await getCurrentLocation();
+                document.getElementById('pickup-lat').value = location.lat;
+                document.getElementById('pickup-lng').value = location.lng;
+                toast('Location detected successfully!', 'success');
+            } catch (error) {
+                toast('Unable to detect location. Please enter address manually.', 'warn');
+            }
+        }
+
+        // Set minimum expiry time
+        const expiryInput = document.getElementById('expiry-time');
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        expiryInput.min = now.toISOString().slice(0, 16);
+        expiryInput.value = new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString().slice(0, 16);
+
+        // Form submission
+        document.getElementById('food-donation-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!Auth.isLoggedIn()) {
+                toast('Please login to donate food', 'warn');
+                window.location.href = '/login.html?redirect=/donate-food.html';
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            setLoading(submitBtn, true);
+
+            const formData = new FormData();
+            formData.append('title', document.getElementById('food-title').value.trim());
+            formData.append('category', document.getElementById('food-type').value);
+            formData.append('description', document.getElementById('food-description').value.trim());
+            formData.append('serving_size', document.getElementById('servings').value);
+            formData.append('weight_kg', document.getElementById('weight').value || 0);
+            formData.append('expires_at', new Date(document.getElementById('expiry-time').value).toISOString());
+            formData.append('is_urgent', document.getElementById('is-urgent').checked);
+            formData.append('pickup_address', document.getElementById('pickup-address').value.trim());
+            formData.append('city', document.getElementById('city').value);
+            formData.append('state', document.getElementById('state').value);
+            formData.append('pincode', document.getElementById('pincode').value.trim());
+            formData.append('pickup_lat', document.getElementById('pickup-lat').value);
+            formData.append('pickup_lng', document.getElementById('pickup-lng').value);
+
+            selectedImages.forEach(image => {
+                formData.append('images', image);
+            });
+
+            try {
+                const data = await http.upload('/donations', formData);
+                toast('Donation posted successfully! NGOs in your area will be notified.', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = '/donation-detail.html?id=' + data.donation.id;
+                }, 1500);
+            } catch (error) {
+                toast(error.message, 'error');
+                setLoading(submitBtn, false);
+            }
+        });
+    </script>
+</body>
+</html>
