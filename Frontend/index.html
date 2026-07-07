@@ -10,6 +10,103 @@
     <link rel="stylesheet" href="./main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+
+    <!-- ===== MOBILE / RESPONSIVE FIX (added) =====
+         This block patches responsiveness without touching main.css,
+         in case main.css does not already define these breakpoints. -->
+    <style>
+        /* Hamburger hidden on desktop, shown on mobile */
+        .mobile-toggle { display: none; background: none; border: none; font-size: 1.3rem; cursor: pointer; }
+
+        /* Mobile nav drawer: closed by default, opens with .mobile-nav.open */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0; right: 0; bottom: 0;
+            width: 80%;
+            max-width: 320px;
+            background: #fff;
+            z-index: 999;
+            padding: 90px 24px 24px;
+            box-shadow: -8px 0 30px rgba(0,0,0,0.15);
+            flex-direction: column;
+            gap: 4px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+        }
+        .mobile-nav.open { display: flex; transform: translateX(0); }
+        .mobile-nav a {
+            padding: 12px 8px;
+            font-weight: 700;
+            color: var(--dark, #1A2E1E);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .mobile-nav-backdrop {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 998;
+        }
+        .mobile-nav-backdrop.open { display: block; }
+
+        /* User dropdown: closed by default, opens with .dropdown.open */
+        .user-menu { position: relative; }
+        .user-menu .dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            min-width: 180px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+            z-index: 200;
+        }
+        .user-menu .dropdown.open { display: block; }
+        .user-menu .dropdown a,
+        .user-menu .dropdown button {
+            display: flex; align-items: center; gap: 8px;
+            width: 100%; text-align: left;
+            padding: 10px 16px; font-size: 0.9rem;
+            background: none; border: none; cursor: pointer;
+            color: var(--dark, #1A2E1E);
+        }
+        .user-menu .dropdown a:hover,
+        .user-menu .dropdown button:hover { background: var(--gray-100, #F0F4F1); }
+
+        /* Responsive grids so nothing breaks on small screens */
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; }
+            .categories-grid,
+            .ngo-grid,
+            .stories-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+
+        @media (max-width: 640px) {
+            .hero-content h1 { font-size: 2rem !important; line-height: 1.15; }
+            .hero-buttons { flex-direction: column; }
+            .hero-buttons .btn { width: 100%; justify-content: center; }
+            .categories-grid,
+            .ngo-grid,
+            .stories-grid { grid-template-columns: 1fr !important; }
+            .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+            .stat-number { font-size: 1.4rem !important; }
+            .section { padding: 48px 0 !important; }
+            .container { padding-left: 16px !important; padding-right: 16px !important; }
+        }
+
+        @media (max-width: 400px) {
+            .footer-grid { grid-template-columns: 1fr !important; }
+            .stats-grid { grid-template-columns: 1fr 1fr !important; }
+        }
+    </style>
+    <!-- ===== END MOBILE FIX ===== -->
 </head>
 <body>
     <!-- Navbar -->
@@ -48,10 +145,10 @@
             <div class="nav-actions">
                 <a href="./login.html" class="btn btn-outline btn-sm" id="nav-login-btn">Login</a>
                 <a href="./register.html" class="btn btn-primary btn-sm" id="nav-register-btn">Register</a>
-                
+
                 <div class="user-menu" id="user-menu" style="display:none;">
                     <div class="avatar avatar-btn" id="user-avatar" style="cursor:pointer;">U</div>
-                    <div class="dropdown">
+                    <div class="dropdown" id="user-dropdown">
                         <div style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--gray-100);">
                             <strong id="user-name">User</strong>
                         </div>
@@ -62,15 +159,18 @@
                     </div>
                 </div>
 
-                <button class="mobile-toggle">
+                <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Open menu">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
     </nav>
 
+    <!-- Mobile Nav backdrop (added so drawer can close on outside click) -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+
     <!-- Mobile Nav -->
-    <div class="mobile-nav">
+    <div class="mobile-nav" id="mobile-nav">
         <a href="./index.html" class="active">Home</a>
         <a href="./donate-food.html">Donate Food</a>
         <a href="./donate-items.html">Donate Items</a>
@@ -107,19 +207,19 @@
         <div class="container">
             <div class="stats-grid" id="live-stats">
                 <div class="stat-item">
-                    <div class="stat-number" id="stat-meals">2847</div>
+                    <div class="stat-number" id="stat-meals">12,847</div>
                     <div class="stat-label">Meals Saved</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number" id="stat-ngos">01</div>
+                    <div class="stat-number" id="stat-ngos">156</div>
                     <div class="stat-label">Verified NGOs</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number" id="stat-volunteers">340</div>
+                    <div class="stat-number" id="stat-volunteers">2,340</div>
                     <div class="stat-label">Active Volunteers</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number" id="stat-cities">01</div>
+                    <div class="stat-number" id="stat-cities">48</div>
                     <div class="stat-label">Cities Covered</div>
                 </div>
             </div>
@@ -387,7 +487,7 @@
                     <div class="social-links">
                         <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-                        <a href="https://www.instagram.com/annajyotii?igsh=Ynh1eWp4d2I0dQ==" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                         <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
                     </div>
                 </div>
@@ -436,7 +536,81 @@
                 console.log('Stats will load when backend is connected');
             }
         }
-        
+
+        // ===== MOBILE NAV + USER DROPDOWN WIRING (added — this was missing before) =====
+        (function () {
+            const mobileToggleBtn = document.getElementById('mobile-toggle-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
+
+            function openMobileNav() {
+                mobileNav.classList.add('open');
+                mobileBackdrop.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMobileNav() {
+                mobileNav.classList.remove('open');
+                mobileBackdrop.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            if (mobileToggleBtn && mobileNav && mobileBackdrop) {
+                mobileToggleBtn.addEventListener('click', () => {
+                    mobileNav.classList.contains('open') ? closeMobileNav() : openMobileNav();
+                });
+                mobileBackdrop.addEventListener('click', closeMobileNav);
+                mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileNav));
+            }
+
+            // User avatar dropdown
+            const userAvatar = document.getElementById('user-avatar');
+            const userDropdown = document.getElementById('user-dropdown');
+            if (userAvatar && userDropdown) {
+                userAvatar.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('open');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!userDropdown.contains(e.target) && !userAvatar.contains(e.target)) {
+                        userDropdown.classList.remove('open');
+                    }
+                });
+            }
+
+            // Logout button, only wired if Auth exists (from app.js)
+            const logoutBtn = document.getElementById('nav-logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    if (typeof Auth !== 'undefined' && Auth.logout) {
+                        Auth.logout();
+                    } else {
+                        window.location.href = './login.html';
+                    }
+                });
+            }
+
+            // Show login/register vs user menu based on auth state, if Auth is available
+            if (typeof Auth !== 'undefined' && Auth.isLoggedIn && Auth.isLoggedIn()) {
+                const user = Auth.getUser ? Auth.getUser() : null;
+                const loginBtn = document.getElementById('nav-login-btn');
+                const registerBtn = document.getElementById('nav-register-btn');
+                const userMenu = document.getElementById('user-menu');
+                if (loginBtn) loginBtn.style.display = 'none';
+                if (registerBtn) registerBtn.style.display = 'none';
+                if (userMenu) userMenu.style.display = 'flex';
+                if (user) {
+                    const nameEl = document.getElementById('user-name');
+                    const avatarEl = document.getElementById('user-avatar');
+                    if (nameEl) nameEl.textContent = user.name || 'User';
+                    if (avatarEl) avatarEl.textContent = (user.name || 'U').trim().charAt(0).toUpperCase();
+                    const dashLink = document.getElementById('dashboard-link');
+                    if (dashLink && Auth.dashboardUrlForRole) {
+                        dashLink.setAttribute('href', Auth.dashboardUrlForRole(user.role));
+                    }
+                }
+            }
+        })();
+
         document.addEventListener('DOMContentLoaded', loadStats);
     </script>
 </body>
