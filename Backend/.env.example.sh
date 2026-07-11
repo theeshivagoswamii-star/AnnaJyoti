@@ -1,65 +1,51 @@
 # ============================================
-# ANNAJYOTI - Environment Variables
-# ============================================
-# Copy this file to .env and fill in the values
+# PRODUCTION ENVIRONMENT VARIABLES
+# Render Dashboard mein ye set karo
 # ============================================
 
-# Server Configuration
-NODE_ENV=development
+NODE_ENV=production
 PORT=5000
-FRONTEND_URL=http://localhost:3000
-BACKEND_URL=http://localhost:5000
+FRONTEND_URL=https://www.annajyoti.com
+BACKEND_URL=https://annajyoti-1.onrender.com
 
-# Database Configuration (MySQL)
-DB_HOST=localhost
+# Database - Railway se copy karo
+DB_HOST=your_railway_mysql_host.railway.app
 DB_PORT=3306
 DB_NAME=annajyoti_db
 DB_USER=root
-DB_PASS=
+DB_PASS=your_railway_mysql_password
 
-# Redis Configuration (Optional - graceful fallback if missing)
-REDIS_URL=redis://localhost:6379
-REDIS_PASSWORD=
-
-# JWT Authentication
-JWT_SECRET=your_jwt_secret_here_generate_with_crypto_randombytes_64_to_hex
-JWT_REFRESH_SECRET=your_jwt_refresh_secret_here_generate_with_crypto_randombytes_64_to_hex
+# JWT - Generate karo (niche command di hai)
+JWT_SECRET=a7f3c9e1b2d4f6a8c0e2d4f6a8b0c2e4d6f8a0b2c4e6f8a0b2c4e6f8a0b2c4
+JWT_REFRESH_SECRET=b8d4f6a8c0e2d4f6a8b0c2e4d6f8a0b2c4e6f8a0b2c4e6f8a0b2c4e6f8
 JWT_EXPIRES_IN=15m
 JWT_REFRESH_EXPIRES=7d
 
-# Email Configuration (SMTP)
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=your_email@gmail.com
-SMTP_PASS=your_app_password_here
-SMTP_FROM=AnnaJyoti <noreply@annajyoti.com>
-
-# SMS Configuration (Twilio)
-TWILIO_ACCOUNT_SID=your_twilio_account_sid
-TWILIO_AUTH_TOKEN=your_twilio_auth_token
-TWILIO_MESSAGING_SERVICE_SID=your_twilio_messaging_service_sid
-
-# Payment Gateway - Razorpay
-RAZORPAY_KEY_ID=your_razorpay_key_id
-RAZORPAY_KEY_SECRET=your_razorpay_key_secret
-RAZORPAY_WEBHOOK_SECRET=your_razorpay_webhook_secret
-
-# Payment Gateway - Cashfree
-CASHFREE_APP_ID=your_cashfree_app_id
-CASHFREE_SECRET_KEY=your_cashfree_secret_key
-CASHFREE_ENV=sandbox
-
-# File Storage (Supabase)
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_SERVICE_KEY=your_supabase_service_key
-
-# Google OAuth
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
-GOOGLE_CALLBACK_URL=http://localhost:5000/api/auth/google/callback
-
 # Security
 BCRYPT_ROUNDS=10
-CORS_ORIGINS=http://localhost:3000,http://localhost:5000
+CORS_ORIGINS=https://www.annajyoti.com,https://annajyoti.com,http://localhost:3000
 RATE_LIMIT_MAX=100
 PLATFORM_FEE_PERCENT=0
+
+# Redis, Email, SMS, Payments - Optional (blank chhod do)
+REDIS_URL=
+REDIS_PASSWORD=
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+SMTP_FROM=
+TWILIO_ACCOUNT_SID=
+TWILIO_AUTH_TOKEN=
+TWILIO_MESSAGING_SERVICE_SID=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+CASHFREE_APP_ID=
+CASHFREE_SECRET_KEY=
+CASHFREE_ENV=sandbox
+SUPABASE_URL=
+SUPABASE_SERVICE_KEY=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_CALLBACK_URL=
