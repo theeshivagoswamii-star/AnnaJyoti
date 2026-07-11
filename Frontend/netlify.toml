@@ -1,5 +1,5 @@
 [build]
-  publish = "frontend"    # ← Check karo - "frontend" ya "."
+  publish = "frontend"
 
 [[headers]]
   for = "/*.css"
@@ -33,5 +33,12 @@
 
 [[redirects]]
   from = "/api/*"
-  to = "https://annajyoti-backend.onrender.com/api/:splat"
+  to = "https://annajyoti-1.onrender.com/api/:splat"
   status = 200
+  force = true
+
+[[redirects]]
+  from = "/socket.io/*"
+  to = "https://annajyoti-1.onrender.com/socket.io/:splat"
+  status = 200
+  force = true
