@@ -4,7 +4,7 @@
 // ============================================
 
 // API Configuration
-const API = window.SAHAY_API_URL || 'https://annajyoti-backend.onrender.com/api';
+const API = window.SAHAY_API_URL || 'https://annajyoti-1.onrender.com/api';
 
 // ==================== AUTH ====================
 const Auth = {
