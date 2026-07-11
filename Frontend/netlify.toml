@@ -1,5 +1,5 @@
 [build]
-  publish = "frontend"
+  publish = "frontend"    # ← Check karo - "frontend" ya "."
 
 [[headers]]
   for = "/*.css"
