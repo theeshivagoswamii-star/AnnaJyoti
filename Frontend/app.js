@@ -1,10 +1,10 @@
-/* ============================================
-   ANNAJYOTI - Complete Frontend JavaScript
-   "Roshni failao, Seva karo"
-   ============================================ */
+// ============================================
+// ANNAJYOTI - Complete Frontend JavaScript
+// "Roshni failao, Seva karo"
+// ============================================
 
 // API Configuration
-const API = window.SAHAY_API_URL || 'http://www.annajyoti.com';
+const API = window.SAHAY_API_URL || 'https://annajyoti-backend.onrender.com/api';
 
 // ==================== AUTH ====================
 const Auth = {
