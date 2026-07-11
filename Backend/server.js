@@ -26,26 +26,48 @@ const server = http.createServer(app);
 const PORT = process.env.PORT || 5000;
 const NODE_ENV = process.env.NODE_ENV || 'development';
 
+// ============================================
+// FIX: Payment webhook ke liye raw body parser
+// Ye applySecurityMiddleware se PEHLE aana chahiye
+// ============================================
+app.use('/api/payments/razorpay/webhook', express.raw({ type: 'application/json' }));
+
+// Apply security middleware (CORS, helmet, rate limit, json parser, etc.)
 applySecurityMiddleware(app);
 
+// Logging
 if (NODE_ENV === 'development') {
     app.use(morgan('dev'));
 } else {
     app.use(morgan('combined'));
 }
 
+// Static files
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-app.use('/api', apiRoutes);
+// ============================================
+// FIX: Routes ko sahi order mein mount karo
+// Specific routes pehle, generic routes baad mein
+// ============================================
+
+// Payment routes (has webhook with raw body)
 app.use('/api/payments', paymentRoutes);
+
+// Other specific routes
 app.use('/api/blog', blogRoutes);
 app.use('/api/volunteers', volunteerRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/impact', impactRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/admin', adminRoutes);
+
+// Misc routes (stories, contact, reports, saved-ngos)
 app.use('/api', miscRoutes);
 
+// Main API routes (auth, donations, ngos) - ye LAST mein aana chahiye
+app.use('/api', apiRoutes);
+
+// Health check
 app.get('/api/health', (req, res) => {
     res.json({
         success: true,
@@ -57,6 +79,7 @@ app.get('/api/health', (req, res) => {
     });
 });
 
+// Root endpoint
 app.get('/', (req, res) => {
     res.json({
         name: 'AnnaJyoti API',
@@ -79,12 +102,18 @@ app.get('/', (req, res) => {
     });
 });
 
+// 404 handler
 app.use(notFoundHandler);
 
+// Error handler
 app.use(errorHandler);
 
+// Socket.IO
 const io = initSocket(server);
 
+// ============================================
+// Start server function
+// ============================================
 async function startServer() {
     try {
         await connectRedis();
@@ -117,6 +146,9 @@ async function startServer() {
     }
 }
 
+// ============================================
+// Graceful shutdown
+// ============================================
 function gracefulShutdown(signal) {
     console.log(`\n${signal} received. Shutting down gracefully...`);
     
