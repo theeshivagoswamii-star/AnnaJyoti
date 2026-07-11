@@ -4,7 +4,7 @@
    ============================================ */
 
 // API Configuration
-const API = window.SAHAY_API_URL || 'http://localhost:5000/api';
+const API = window.SAHAY_API_URL || 'http://www.annajyoti.com';
 
 // ==================== AUTH ====================
 const Auth = {
