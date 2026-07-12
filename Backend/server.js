@@ -25,166 +25,110 @@ const server = http.createServer(app);
 
 const PORT = process.env.PORT || 5000;
 const NODE_ENV = process.env.NODE_ENV || 'development';
+const BACKEND_URL = process.env.BACKEND_URL || `http://localhost:${PORT}`;
 
-// ============================================
-// FIX: Payment webhook ke liye raw body parser
-// Ye applySecurityMiddleware se PEHLE aana chahiye
-// ============================================
+// Raw body parser for payment webhooks (BEFORE json parser)
 app.use('/api/payments/razorpay/webhook', express.raw({ type: 'application/json' }));
 
-// Apply security middleware (CORS, helmet, rate limit, json parser, etc.)
+// Security middleware (CORS, helmet, rate limiting, json parser)
 applySecurityMiddleware(app);
 
-// Logging
-if (NODE_ENV === 'development') {
-    app.use(morgan('dev'));
-} else {
-    app.use(morgan('combined'));
-}
+// HTTP request logging
+app.use(morgan(NODE_ENV === 'production' ? 'combined' : 'dev'));
 
 // Static files
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// ============================================
-// FIX: Routes ko sahi order mein mount karo
-// Specific routes pehle, generic routes baad mein
-// ============================================
-
-// Payment routes (has webhook with raw body)
+// API Routes - Order matters: specific before generic
 app.use('/api/payments', paymentRoutes);
-
-// Other specific routes
 app.use('/api/blog', blogRoutes);
 app.use('/api/volunteers', volunteerRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/impact', impactRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/admin', adminRoutes);
-
-// Misc routes (stories, contact, reports, saved-ngos)
 app.use('/api', miscRoutes);
-
-// Main API routes (auth, donations, ngos) - ye LAST mein aana chahiye
 app.use('/api', apiRoutes);
 
-// Health check
+// Health check endpoint
 app.get('/api/health', (req, res) => {
-    res.json({
+    res.status(200).json({
         success: true,
         message: 'AnnaJyoti API is running',
         version: '1.0.0',
         timestamp: new Date().toISOString(),
         environment: NODE_ENV,
-        uptime: process.uptime()
+        uptime: Math.floor(process.uptime())
     });
 });
 
 // Root endpoint
 app.get('/', (req, res) => {
-    res.json({
+    res.status(200).json({
         name: 'AnnaJyoti API',
         tagline: 'Roshni failao, Seva karo',
         version: '1.0.0',
-        documentation: '/api/health',
-        endpoints: {
-            auth: '/api/auth',
-            donations: '/api/donations',
-            ngos: '/api/ngos',
-            volunteers: '/api/volunteers',
-            payments: '/api/payments',
-            blog: '/api/blog',
-            stories: '/api/stories',
-            impact: '/api/impact',
-            search: '/api/search',
-            admin: '/api/admin',
-            notifications: '/api/notifications'
-        }
+        docs: `${BACKEND_URL}/api/health`
     });
 });
 
-// 404 handler
+// 404 handler - must be after all routes
 app.use(notFoundHandler);
 
-// Error handler
+// Global error handler - must be last
 app.use(errorHandler);
 
-// Socket.IO
+// Initialize Socket.IO
 const io = initSocket(server);
 
-// ============================================
-// Start server function
-// ============================================
+// Start server
 async function startServer() {
     try {
         await connectRedis();
-
-        server.listen(PORT, () => {
-            console.log('============================================');
-            console.log('  🌾  AnnaJyoti API Server');
-            console.log('  "Roshni failao, Seva karo"');
-            console.log('============================================');
-            console.log(`  Environment : ${NODE_ENV}`);
-            console.log(`  Port        : ${PORT}`);
-            console.log(`  URL         : http://localhost:${PORT}`);
-            console.log(`  API         : http://localhost:${PORT}/api`);
-            console.log(`  Health      : http://localhost:${PORT}/api/health`);
-            console.log(`  Socket.IO   : enabled`);
-            console.log('============================================');
-        });
-
-    } catch (error) {
-        console.error('Failed to start server:', error.message);
-        
-        server.listen(PORT, () => {
-            console.log('============================================');
-            console.log('  🌾  AnnaJyoti API Server (Fallback Mode)');
-            console.log('============================================');
-            console.log(`  Port        : ${PORT}`);
-            console.log(`  Redis       : unavailable (running without cache)`);
-            console.log('============================================');
-        });
+        console.log('Redis connected');
+    } catch (err) {
+        console.warn('Redis unavailable, running without cache');
     }
+
+    server.listen(PORT, () => {
+        console.log(`\n🌾 AnnaJyoti API Server Ready`);
+        console.log(`   Environment : ${NODE_ENV}`);
+        console.log(`   URL         : ${BACKEND_URL}`);
+        console.log(`   Health      : ${BACKEND_URL}/api/health\n`);
+    });
 }
 
-// ============================================
 // Graceful shutdown
-// ============================================
-function gracefulShutdown(signal) {
+function shutdown(signal) {
     console.log(`\n${signal} received. Shutting down gracefully...`);
     
-    server.close(() => {
-        console.log('HTTP server closed.');
-        
-        const pool = require('./config/database');
-        pool.end()
-            .then(() => {
-                console.log('Database connections closed.');
-                process.exit(0);
-            })
-            .catch((err) => {
-                console.error('Error closing database:', err.message);
-                process.exit(1);
-            });
+    server.close(async () => {
+        try {
+            const pool = require('./config/database');
+            await pool.end();
+            console.log('Database connections closed');
+        } catch (err) {
+            console.error('Error closing database:', err.message);
+        }
+        process.exit(0);
     });
 
     setTimeout(() => {
-        console.error('Forced shutdown after timeout.');
+        console.error('Forced shutdown after 10s timeout');
         process.exit(1);
     }, 10000);
 }
 
-process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
-process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
-process.on('uncaughtException', (error) => {
-    console.error('Uncaught Exception:', error);
-    if (error.code !== 'EADDRINUSE') {
-        process.exit(1);
-    }
+process.on('uncaughtException', (err) => {
+    console.error('Uncaught Exception:', err.message);
+    if (err.code !== 'EADDRINUSE') process.exit(1);
 });
 
-process.on('unhandledRejection', (reason, promise) => {
-    console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+process.on('unhandledRejection', (reason) => {
+    console.error('Unhandled Rejection:', reason);
 });
 
 startServer();
