@@ -1,6 +1,3 @@
-cd annajyoti
-
-cat > backend/middleware/security.js << 'ENDOFFILE'
 const helmet = require('helmet');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
@@ -8,16 +5,12 @@ const compression = require('compression');
 require('dotenv').config();
 
 function applySecurityMiddleware(app) {
-    // Helmet - Simplified
     app.use(helmet({
         contentSecurityPolicy: false,
         crossOriginEmbedderPolicy: false,
         crossOriginResourcePolicy: { policy: "cross-origin" }
     }));
 
-    // ============================================
-    // CORS - Foolproof with hardcoded fallback
-    // ============================================
     const defaultOrigins = [
         'https://www.annajyoti.com',
         'https://annajyoti.com',
@@ -48,7 +41,6 @@ function applySecurityMiddleware(app) {
                 return callback(null, true);
             }
             
-            // Log but allow (change callback to block later if needed)
             console.warn('CORS: Unlisted origin:', origin);
             return callback(null, true);
         },
@@ -58,7 +50,6 @@ function applySecurityMiddleware(app) {
         exposedHeaders: ['X-Total-Count']
     }));
 
-    // Handle preflight
     app.options('*', (req, res) => {
         res.header('Access-Control-Allow-Origin', req.headers.origin || '*');
         res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
@@ -67,10 +58,8 @@ function applySecurityMiddleware(app) {
         res.sendStatus(200);
     });
 
-    // Compression
     app.use(compression());
 
-    // Rate Limiting
     const globalLimiter = rateLimit({
         windowMs: 15 * 60 * 1000,
         max: 200,
@@ -80,12 +69,10 @@ function applySecurityMiddleware(app) {
     });
     app.use('/api/', globalLimiter);
 
-    // Body parser
     const express = require('express');
     app.use(express.json({ limit: '5mb' }));
     app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 
-    // Sanitize
     app.use((req, res, next) => {
         if (req.body && typeof req.body === 'object') {
             Object.keys(req.body).forEach(key => {
@@ -97,7 +84,6 @@ function applySecurityMiddleware(app) {
         next();
     });
 
-    // Security headers
     app.use((req, res, next) => {
         res.setHeader('X-Content-Type-Options', 'nosniff');
         res.setHeader('X-Frame-Options', 'DENY');
@@ -105,18 +91,7 @@ function applySecurityMiddleware(app) {
         next();
     });
 
-    console.log('✅ Security middleware applied');
+    console.log('Security middleware applied');
 }
 
 module.exports = { applySecurityMiddleware };
-ENDOFFILE
-
-echo "✅ security.js updated with foolproof CORS"
-
-# Git push
-git add backend/middleware/security.js
-git commit -m "Fix CORS: add hardcoded fallback origins, remove blocking"
-git push origin main
-
-echo ""
-echo "✅ Done! Render redeploy hoga."
