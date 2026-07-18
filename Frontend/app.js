@@ -584,7 +584,7 @@ function initSocket() {
   
   const socketUrl = window.SAHAY_API_URL 
     ? window.SAHAY_API_URL.replace('/api', '') 
-    : 'http://localhost:5000';
+    : 'https://annajyoti.onrender.com/api';
   
   socket = io(socketUrl, {
     auth: {
