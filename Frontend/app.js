@@ -4,7 +4,7 @@
 // ============================================
 
 // API Configuration
-const API = window.SAHAY_API_URL || 'https://annajyoti.onrender.com/api';
+const API = window.SAHAY_API_URL || 'https://annajyoti-1.onrender.com/api';
 
 // ==================== AUTH ====================
 const Auth = {
@@ -584,7 +584,7 @@ function initSocket() {
   
   const socketUrl = window.SAHAY_API_URL 
     ? window.SAHAY_API_URL.replace('/api', '') 
-    : 'https://annajyoti.onrender.com/api';
+    : 'https://annajyoti-1.onrender.com/api';
   
   socket = io(socketUrl, {
     auth: {
