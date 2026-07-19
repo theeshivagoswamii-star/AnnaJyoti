@@ -1,9 +1,12 @@
 const pool = require('../config/database');
-const { asyncHandler, AppError, NotFoundError, ForbiddenError, ValidationError } = require('../middleware/errorHandler');
-const { paginate, paginationMeta, buildSearchQuery, calculateMealsSaved, calculateCO2Saved, calculateWaterSaved, generateSlug } = require('../utils/helpers');
+const { asyncHandler, NotFoundError, ForbiddenError, ValidationError } = require('../middleware/errorHandler');
+const { paginate, paginationMeta, buildSearchQuery } = require('../utils/helpers');
 const { sendToUser, sendToDonationRoom, broadcastToAll } = require('../config/socket');
 const { sendDonationClaimedEmail } = require('../utils/emailService');
 const { sendDonationPickupSMS } = require('../utils/smsService');
+const StatsService = require('../services/statsService');
+const MatchingService = require('../services/matchingService');
+const TrackingService = require('../services/trackingService');
 
 const createDonation = asyncHandler(async (req, res) => {
     const { 
@@ -39,32 +42,65 @@ const createDonation = asyncHandler(async (req, res) => {
         ]
     );
 
+    const donationId = result.insertId;
+
     const [donations] = await pool.query(
         `SELECT d.*, u.name as donor_name, u.avatar as donor_avatar
          FROM donations d JOIN users u ON d.donor_id = u.id
          WHERE d.id = ?`,
-        [result.insertId]
+        [donationId]
     );
 
     const donation = donations[0];
 
-    broadcastToAll('new_donation_nearby', {
-        donationId: donation.id,
-        title: donation.title,
-        category: donation.category,
-        city: donation.city
+    // Invalidate and broadcast stats
+    await StatsService.invalidateAllCaches();
+    await StatsService.invalidateDonorCache(donorId);
+
+    // Find nearby NGOs and notify them
+    const nearbyNGOs = await MatchingService.findNearbyNGOs(
+        pickup_lat, pickup_lng, city, category
+    );
+
+    // Notify nearby NGOs via Socket.IO
+    nearbyNGOs.forEach(ngo => {
+        if (ngo.coordinator_user_id) {
+            sendToUser(ngo.coordinator_user_id, 'notification', {
+                type: 'new_donation',
+                title: '🍚 New Donation Available!',
+                body: `${title} - ${city} (${ngo.distance}km away)`,
+                link: `/ngo-dashboard.html`,
+                data: { donationId, title, category, city, distance: ngo.distance }
+            });
+        }
     });
+
+    // Broadcast to all NGOs in city
+    broadcastToAll('new_donation_nearby', {
+        donationId,
+        title,
+        category,
+        city,
+        isUrgent: is_urgent || false,
+        ngoCount: nearbyNGOs.length
+    });
+
+    // Broadcast updated stats
+    setTimeout(() => {
+        StatsService.broadcastStatsUpdate();
+    }, 500);
 
     res.status(201).json({
         success: true,
-        message: 'Donation created successfully',
-        donation: donation
+        message: 'Donation created successfully! NGOs in your area have been notified.',
+        donation,
+        nearbyNGOsCount: nearbyNGOs.length
     });
 });
 
 const getDonations = asyncHandler(async (req, res) => {
     const { page, limit, offset } = paginate(req.query);
-    const { category, city, status, urgent, search } = req.query;
+    const { category, city, status, urgent, search, sort = 'newest' } = req.query;
 
     let whereConditions = ["d.status != 'cancelled'"];
     let queryParams = [];
@@ -89,7 +125,7 @@ const getDonations = asyncHandler(async (req, res) => {
     }
 
     if (search) {
-        const searchFields = ['d.title', 'd.description', 'd.city'];
+        const searchFields = ['d.title', 'd.description', 'd.city', 'd.pickup_address'];
         const searchQuery = buildSearchQuery(search, searchFields);
         if (searchQuery) {
             whereConditions.push(`(${searchQuery})`);
@@ -100,17 +136,28 @@ const getDonations = asyncHandler(async (req, res) => {
         ? 'WHERE ' + whereConditions.join(' AND ') 
         : '';
 
+    let orderClause = 'ORDER BY d.is_urgent DESC, d.created_at DESC';
+    if (sort === 'oldest') orderClause = 'ORDER BY d.created_at ASC';
+    else if (sort === 'weight') orderClause = 'ORDER BY d.weight_kg DESC';
+
     const [countResult] = await pool.query(
         `SELECT COUNT(*) as total FROM donations d ${whereClause}`,
         queryParams
     );
 
     const [donations] = await pool.query(
-        `SELECT d.*, u.name as donor_name, u.avatar as donor_avatar
+        `SELECT d.*, u.name as donor_name, u.avatar as donor_avatar,
+         COALESCE(n.name, '') as claimed_ngo_name,
+         COALESCE(vu.name, '') as volunteer_name
          FROM donations d 
          JOIN users u ON d.donor_id = u.id
+         LEFT JOIN donation_claims dc ON d.id = dc.donation_id AND dc.status = 'accepted'
+         LEFT JOIN ngos n ON dc.ngo_id = n.id
+         LEFT JOIN pickups p ON d.id = p.donation_id AND p.status IN ('assigned', 'in_transit', 'delivered')
+         LEFT JOIN users vu ON p.volunteer_id = vu.id
          ${whereClause}
-         ORDER BY d.is_urgent DESC, d.created_at DESC
+         GROUP BY d.id, u.name, u.avatar, n.name, vu.name
+         ${orderClause}
          LIMIT ? OFFSET ?`,
         [...queryParams, limit, offset]
     );
@@ -124,29 +171,55 @@ const getDonations = asyncHandler(async (req, res) => {
 
 const getMyDonations = asyncHandler(async (req, res) => {
     const { page, limit, offset } = paginate(req.query);
+    const { status } = req.query;
 
-    const [countResult] = await pool.query(
-        'SELECT COUNT(*) as total FROM donations WHERE donor_id = ?',
-        [req.user.id]
-    );
+    const donorId = req.user.id;
+
+    // Try to get from StatsService first
+    const donorStats = await StatsService.getDonorStats(donorId);
+
+    let whereConditions = ['d.donor_id = ?'];
+    let queryParams = [donorId];
+
+    if (status) {
+        whereConditions.push('d.status = ?');
+        queryParams.push(status);
+    }
+
+    const whereClause = 'WHERE ' + whereConditions.join(' AND ');
 
     const [donations] = await pool.query(
         `SELECT d.*, 
          COALESCE(n.name, '') as claimed_ngo_name,
-         COALESCE(v.name, '') as volunteer_name
+         COALESCE(n.slug, '') as ngo_slug,
+         COALESCE(vu.name, '') as volunteer_name,
+         p.status as pickup_status
          FROM donations d
          LEFT JOIN donation_claims dc ON d.id = dc.donation_id AND dc.status = 'accepted'
          LEFT JOIN ngos n ON dc.ngo_id = n.id
          LEFT JOIN pickups p ON d.id = p.donation_id
-         LEFT JOIN users v ON p.volunteer_id = v.id
-         WHERE d.donor_id = ?
+         LEFT JOIN users vu ON p.volunteer_id = vu.id
+         ${whereClause}
          ORDER BY d.created_at DESC
          LIMIT ? OFFSET ?`,
-        [req.user.id, limit, offset]
+        [...queryParams, limit, offset]
+    );
+
+    const [countResult] = await pool.query(
+        `SELECT COUNT(*) as total FROM donations d ${whereClause}`,
+        queryParams
     );
 
     res.json({
         success: true,
+        stats: {
+            totalDonations: donorStats.totalDonations,
+            delivered: donorStats.delivered,
+            inProgress: donorStats.inProgress,
+            mealsSaved: donorStats.mealsSaved,
+            co2Saved: donorStats.co2Saved,
+            waterSaved: donorStats.waterSaved
+        },
         donations,
         pagination: paginationMeta(countResult[0].total, page, limit)
     });
@@ -157,16 +230,23 @@ const getDonationById = asyncHandler(async (req, res) => {
 
     const [donations] = await pool.query(
         `SELECT d.*, u.name as donor_name, u.avatar as donor_avatar, u.city as donor_city,
-         dc.ngo_id as claimed_ngo_id, dc.status as claim_status,
-         n.name as ngo_name, n.slug as ngo_slug,
+         u.id as donor_user_id,
+         dc.id as claim_id, dc.ngo_id as claimed_ngo_id, dc.status as claim_status,
+         dc.scheduled_pickup_time, dc.notes as claim_notes,
+         n.name as ngo_name, n.slug as ngo_slug, n.city as ngo_city,
+         n.rating as ngo_rating, n.phone as ngo_phone,
          p.id as pickup_id, p.status as pickup_status, p.volunteer_id,
-         v.name as volunteer_name
+         p.scheduled_at as pickup_scheduled, p.assigned_at, p.delivered_at,
+         p.current_lat as volunteer_lat, p.current_lng as volunteer_lng,
+         v_user.name as volunteer_name, v_user.avatar as volunteer_avatar,
+         v.vehicle_type as volunteer_vehicle, v.deliveries_count as volunteer_deliveries
          FROM donations d
          JOIN users u ON d.donor_id = u.id
          LEFT JOIN donation_claims dc ON d.id = dc.donation_id AND dc.status = 'accepted'
          LEFT JOIN ngos n ON dc.ngo_id = n.id
-         LEFT JOIN pickups p ON d.id = p.donation_id
-         LEFT JOIN users v ON p.volunteer_id = v.id
+         LEFT JOIN pickups p ON d.id = p.donation_id AND p.status IN ('assigned', 'in_transit', 'picked_up', 'delivered')
+         LEFT JOIN volunteers v ON p.volunteer_id = v.id
+         LEFT JOIN users v_user ON v.user_id = v_user.id
          WHERE d.id = ?`,
         [id]
     );
@@ -180,6 +260,16 @@ const getDonationById = asyncHandler(async (req, res) => {
         ? JSON.parse(donation.images) 
         : donation.images || [];
 
+    // Get timeline
+    const [timeline] = await pool.query(`
+        SELECT action, details, created_at 
+        FROM audit_logs 
+        WHERE target_type = 'donation' AND target_id = ?
+        ORDER BY created_at ASC
+    `, [id]);
+
+    donation.timeline = timeline;
+
     res.json({
         success: true,
         donation
@@ -188,7 +278,7 @@ const getDonationById = asyncHandler(async (req, res) => {
 
 const updateDonation = asyncHandler(async (req, res) => {
     const { id } = req.params;
-    const { title, description, quantity, weight_kg, is_urgent } = req.body;
+    const { title, description, quantity, weight_kg, is_urgent, pickup_address } = req.body;
 
     const [donations] = await pool.query('SELECT * FROM donations WHERE id = ?', [id]);
 
@@ -214,6 +304,7 @@ const updateDonation = asyncHandler(async (req, res) => {
     if (quantity !== undefined) { updates.push('quantity = ?'); values.push(quantity); }
     if (weight_kg !== undefined) { updates.push('weight_kg = ?'); values.push(weight_kg); }
     if (is_urgent !== undefined) { updates.push('is_urgent = ?'); values.push(is_urgent); }
+    if (pickup_address !== undefined) { updates.push('pickup_address = ?'); values.push(pickup_address); }
 
     if (updates.length === 0) {
         throw new ValidationError('No fields to update');
@@ -226,7 +317,8 @@ const updateDonation = asyncHandler(async (req, res) => {
 
     sendToDonationRoom(id, 'donation_status_updated', {
         donationId: parseInt(id),
-        status: updated[0].status
+        status: updated[0].status,
+        action: 'updated'
     });
 
     res.json({
@@ -255,20 +347,13 @@ const cancelDonation = asyncHandler(async (req, res) => {
         throw new ValidationError('Cannot cancel a donation that is already ' + donation.status);
     }
 
-    await pool.query(
-        'UPDATE donations SET status = ? WHERE id = ?',
-        ['cancelled', id]
-    );
-
-    await pool.query(
-        'UPDATE donation_claims SET status = ? WHERE donation_id = ?',
-        ['cancelled', id]
-    );
-
-    sendToDonationRoom(id, 'donation_status_updated', {
-        donationId: parseInt(id),
-        status: 'cancelled'
+    await TrackingService.updateDonationStatus(id, 'cancelled', {
+        cancelledBy: req.user.id,
+        cancelledByRole: req.user.role
     });
+
+    await StatsService.invalidateDonorCache(donation.donor_id);
+    await StatsService.broadcastStatsUpdate();
 
     res.json({
         success: true,
@@ -280,16 +365,21 @@ const claimDonation = asyncHandler(async (req, res) => {
     const { id } = req.params;
     const ngoId = req.body.ngo_id;
 
-    if (req.user.role !== 'ngo') {
+    if (req.user.role !== 'ngo' && !['admin', 'super_admin'].includes(req.user.role)) {
         throw new ForbiddenError('Only NGOs can claim donations');
     }
 
-    const [ngoDetails] = await pool.query(
-        'SELECT id FROM ngos WHERE coordinator_id = ? AND status = ?',
-        [req.user.id, 'verified']
-    );
+    let actualNgoId = ngoId;
 
-    const actualNgoId = ngoId || (ngoDetails.length > 0 ? ngoDetails[0].id : null);
+    if (!actualNgoId && req.user.role === 'ngo') {
+        const [ngoDetails] = await pool.query(
+            'SELECT id FROM ngos WHERE coordinator_id = ? AND status = ?',
+            [req.user.id, 'verified']
+        );
+        if (ngoDetails.length > 0) {
+            actualNgoId = ngoDetails[0].id;
+        }
+    }
 
     if (!actualNgoId) {
         throw new ForbiddenError('NGO not found or not verified');
@@ -321,42 +411,65 @@ const claimDonation = asyncHandler(async (req, res) => {
         throw new ValidationError('You have already claimed this donation');
     }
 
+    // Insert claim
     await pool.query(
-        'INSERT INTO donation_claims (donation_id, ngo_id, status, notes) VALUES (?, ?, ?, ?)',
+        'INSERT INTO donation_claims (donation_id, ngo_id, status, notes, created_at) VALUES (?, ?, ?, ?, NOW())',
         [id, actualNgoId, 'accepted', req.body.notes || null]
     );
 
+    // Update donation status
     await pool.query(
         'UPDATE donations SET status = ?, claimed_at = NOW() WHERE id = ?',
         ['claimed', id]
     );
 
+    // Update NGO stats
     await pool.query(
         'UPDATE ngos SET donations_received = donations_received + 1 WHERE id = ?',
         [actualNgoId]
     );
 
+    // Auto-assign volunteer
+    const assignmentResult = await MatchingService.autoAssignVolunteer(
+        id, actualNgoId, donation.pickup_lat, donation.pickup_lng, donation.city
+    );
+
+    // Send notifications
     const [ngo] = await pool.query('SELECT name FROM ngos WHERE id = ?', [actualNgoId]);
     const [donor] = await pool.query('SELECT email, phone, name FROM users WHERE id = ?', [donation.donor_id]);
 
-    if (donor.length > 0) {
-        sendDonationClaimedEmail(donor[0].email, donation.title, ngo[0].name).catch(err => {});
-        sendDonationPickupSMS(donor[0].phone, 'Volunteer', donation.pickup_address).catch(err => {});
+    if (donor.length > 0 && ngo.length > 0) {
+        sendDonationClaimedEmail(donor[0].email, donation.title, ngo[0].name).catch(() => {});
+        sendDonationPickupSMS(donor[0].phone, 'Volunteer', donation.pickup_address).catch(() => {});
     }
 
-    sendToDonationRoom(id, 'donation_status_updated', {
-        donationId: parseInt(id),
-        status: 'claimed',
-        claimedBy: ngo[0].name
+    // Update tracking
+    await TrackingService.updateDonationStatus(id, 'claimed', {
+        ngoId: actualNgoId,
+        ngoName: ngo[0]?.name,
+        autoAssigned: assignmentResult?.volunteer || null
     });
+
+    // Invalidate caches
+    await StatsService.invalidateAllCaches();
+    await StatsService.invalidateDonorCache(donation.donor_id);
+    await StatsService.invalidateNgoCache(actualNgoId);
+
+    // Broadcast stats
+    setTimeout(() => {
+        StatsService.broadcastStatsUpdate();
+        StatsService.broadcastDonorUpdate(donation.donor_id);
+    }, 500);
 
     res.json({
         success: true,
-        message: 'Donation claimed successfully',
+        message: 'Donation claimed successfully!',
         claim: {
             donationId: parseInt(id),
             ngoId: actualNgoId,
-            status: 'accepted'
+            ngoName: ngo[0]?.name,
+            status: 'accepted',
+            volunteerAssigned: !!assignmentResult?.volunteer
         }
     });
 });
@@ -372,39 +485,32 @@ const markDelivered = asyncHandler(async (req, res) => {
 
     const donation = donations[0];
 
-    if (donation.donor_id !== req.user.id && !['admin', 'super_admin', 'ngo'].includes(req.user.role)) {
-        throw new ForbiddenError('Not authorized to mark this donation as delivered');
+    if (!['claimed', 'in_transit', 'picked_up'].includes(donation.status)) {
+        throw new ValidationError('Donation must be claimed before delivery');
     }
 
-    if (donation.status === 'delivered') {
-        throw new ValidationError('Donation is already marked as delivered');
-    }
+    await TrackingService.updateDonationStatus(id, 'delivered', {
+        deliveredBy: req.user.id,
+        deliveredByRole: req.user.role
+    });
 
-    await pool.query(
-        'UPDATE donations SET status = ?, delivered_at = NOW() WHERE id = ?',
-        ['delivered', id]
+    const impact = await StatsService.calculateImpact(
+        donation.weight_kg || 0,
+        donation.serving_size
     );
 
-    if (donation.weight_kg) {
-        const meals = calculateMealsSaved(donation.weight_kg);
-        const co2 = calculateCO2Saved(donation.weight_kg);
-        const water = calculateWaterSaved(donation.weight_kg);
+    await StatsService.invalidateAllCaches();
+    await StatsService.invalidateDonorCache(donation.donor_id);
 
-        sendToUser(donation.donor_id, 'notification', {
-            type: 'donation_delivered',
-            title: 'Donation Delivered!',
-            body: `Your donation has been delivered. Impact: ${meals} meals, ${co2}kg CO₂, ${water}L water saved.`
-        });
-    }
-
-    sendToDonationRoom(id, 'donation_status_updated', {
-        donationId: parseInt(id),
-        status: 'delivered'
-    });
+    setTimeout(() => {
+        StatsService.broadcastStatsUpdate();
+        StatsService.broadcastDonorUpdate(donation.donor_id);
+    }, 500);
 
     res.json({
         success: true,
-        message: 'Donation marked as delivered'
+        message: 'Donation marked as delivered!',
+        impact
     });
 });
 
@@ -419,13 +525,23 @@ const reportDonation = asyncHandler(async (req, res) => {
     }
 
     await pool.query(
-        'INSERT INTO reports (reporter_id, target_type, target_id, reason, description) VALUES (?, ?, ?, ?, ?)',
+        'INSERT INTO reports (reporter_id, target_type, target_id, reason, description, created_at) VALUES (?, ?, ?, ?, ?, NOW())',
         [req.user.id, 'donation', id, reason, description || null]
     );
 
     res.json({
         success: true,
-        message: 'Report submitted successfully'
+        message: 'Report submitted successfully. Our team will review it within 24 hours.'
+    });
+});
+
+const getDonationStats = asyncHandler(async (req, res) => {
+    const donorId = req.params.donorId || req.user.id;
+    const stats = await StatsService.getDonorStats(donorId);
+    
+    res.json({
+        success: true,
+        stats
     });
 });
 
@@ -438,5 +554,6 @@ module.exports = {
     cancelDonation,
     claimDonation,
     markDelivered,
-    reportDonation
+    reportDonation,
+    getDonationStats
 };

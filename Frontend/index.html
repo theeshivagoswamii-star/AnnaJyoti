@@ -203,29 +203,28 @@
     </section>
 
     <!-- Live Stats -->
-    <section class="impact-strip">
-        <div class="container">
-            <div class="stats-grid" id="live-stats">
-                <div class="stat-item">
-                    <div class="stat-number" id="stat-meals">12,847</div>
-                    <div class="stat-label">Meals Saved</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" id="stat-ngos">156</div>
-                    <div class="stat-label">Verified NGOs</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" id="stat-volunteers">2,340</div>
-                    <div class="stat-label">Active Volunteers</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" id="stat-cities">48</div>
-                    <div class="stat-label">Cities Covered</div>
-                </div>
+<section class="impact-strip" id="live-stats-section">
+    <div class="container">
+        <div class="stats-grid" id="live-stats">
+            <div class="stat-item">
+                <div class="stat-number" id="stat-meals" data-count="12847">12,847</div>
+                <div class="stat-label">Meals Saved</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="stat-ngos" data-count="156">156</div>
+                <div class="stat-label">Verified NGOs</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="stat-volunteers" data-count="2340">2,340</div>
+                <div class="stat-label">Active Volunteers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="stat-cities" data-count="48">48</div>
+                <div class="stat-label">Cities Covered</div>
             </div>
         </div>
-    </section>
-
+    </div>
+</section>
     <!-- Donation Categories -->
     <section class="section">
         <div class="container">
@@ -613,5 +612,37 @@
 
         document.addEventListener('DOMContentLoaded', loadStats);
     </script>
+    <!-- Add these scripts before closing body tag -->
+<script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+<script src="./js/socket-client.js"></script>
+<script src="./js/stats-animation.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize socket
+        SocketClient.init();
+        
+        // Initialize stats animation
+        StatsAnimation.init();
+        
+        // Listen for live stats updates
+        SocketClient.on('stats:updated', function(stats) {
+            StatsAnimation.updateLive('stat-meals', stats.mealsSaved, '');
+            StatsAnimation.updateLive('stat-ngos', stats.verifiedNgos, '');
+            StatsAnimation.updateLive('stat-volunteers', stats.activeVolunteers, '');
+            StatsAnimation.updateLive('stat-cities', stats.citiesCovered, '');
+        });
+
+        // Fetch initial stats
+        if (typeof http !== 'undefined') {
+            http.get('/impact/overview').then(function(data) {
+                if (data && data.stats) {
+                    SocketClient.updateStatsUI(data.stats);
+                }
+            }).catch(function() {
+                console.log('Stats will load when backend connects');
+            });
+        }
+    });
+</script>
 </body>
 </html>
