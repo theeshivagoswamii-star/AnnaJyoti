@@ -1,5 +1,0 @@
-[
-  { "id":"story-001","category":"Donor","tags":["Food"],"title":"A meal that changed everything","excerpt":"Rahul's story of donating surplus food.","image":"https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400","author":"Priya","date":"2025-01-15","readTime":"3 min","featured":true,"body":"Full story here..." },
-  { "id":"story-002","category":"Volunteer","tags":["Clothes"],"title":"Warm clothes for winter","excerpt":"Volunteer drive in Delhi.","image":"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400","author":"Amit","date":"2025-02-10","readTime":"4 min","featured":false,"body":"..." },
-  { "id":"story-003","category":"NGO","tags":["Food"],"title":"Feeding 500 daily","excerpt":"NGO achieves milestone.","image":"https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=400","author":"Sneha","date":"2025-03-01","readTime":"2 min","featured":false,"body":"..." }
-]
