@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account & Data — AnnaJyoti</title>
+  <meta name="description" content="How to delete your AnnaJyoti account and personal data, in-app or by request — as required for Google Play Data Safety compliance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <style>
+    .legal-hero { background: var(--color-primary); color:#fff; padding: 100px 0 50px; text-align:center; }
+    .legal-hero h1 { font-size: 2.6rem; }
+    .legal-hero p { opacity:0.85; margin-top:8px; }
+    .legal-body { max-width: 860px; margin: 0 auto; padding: 50px 20px 80px; line-height: 1.75; }
+    .legal-body h2 { font-size: 1.5rem; margin: 36px 0 12px; color: var(--color-primary); }
+    .legal-body h3 { font-size: 1.15rem; margin: 20px 0 8px; }
+    .legal-body p, .legal-body li { font-size: 1rem; color: var(--color-text); }
+    .legal-body ol, .legal-body ul { margin: 8px 0 8px 22px; }
+    .legal-body table { width:100%; border-collapse: collapse; margin: 16px 0; }
+    .legal-body th, .legal-body td { text-align:left; padding: 10px 12px; border: 1px solid #e4e4e4; font-size: 0.95rem; vertical-align: top; }
+    .legal-body th { background: var(--color-bg-light); }
+    .method-card { background: #fff; border: 2px solid var(--color-bg-light); border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .method-card h3 { margin-top:0; color: var(--color-primary); }
+    .badge { display:inline-block; background: var(--color-secondary); color:#fff; padding: 3px 12px; border-radius:20px; font-size:0.8rem; font-weight:600; margin-bottom:10px; }
+    .contact-box { background: var(--color-bg-light); border-radius: 12px; padding: 24px; margin-top: 10px; }
+    .updated-note { color:#888; font-size: 0.9rem; }
+    form.delete-form { display:flex; flex-direction:column; gap:14px; max-width: 480px; margin-top: 16px; }
+    form.delete-form input, form.delete-form select, form.delete-form textarea { padding:12px; border:2px solid #ddd; border-radius:8px; font-family:inherit; }
+    #delete-success { display:none; color: var(--color-success); font-weight:600; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-brand"><span class="brand-icon">🪔</span> AnnaJyoti</a>
+      <nav class="navbar-links">
+        <a href="../index.html">Home</a>
+        <a href="../contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <h1>Delete Your Account & Data</h1>
+      <p>Two ways to permanently delete your AnnaJyoti account and data</p>
+      <p class="updated-note" style="color:#ddd;">Last updated: August 3, 2026</p>
+    </div>
+  </section>
+
+  <main class="legal-body">
+    <p>AnnaJyoti lets you delete your account and personal data at any time — whether or not the app is still installed on your device. This page describes both methods, exactly what gets removed, what may be retained, and how long it takes.</p>
+
+    <h2>Method 1 — Delete in-app</h2>
+    <div class="method-card">
+      <span class="badge">Fastest — instant request</span>
+      <h3>📱 Steps</h3>
+      <ol>
+        <li>Open the <strong>AnnaJyoti</strong> app and log in to your account.</li>
+        <li>Go to <strong>Profile → Settings</strong>.</li>
+        <li>Tap <strong>Account → Delete My Account</strong>.</li>
+        <li>Confirm by entering your password (or re-authenticating with Google Sign-In).</li>
+        <li>Tap <strong>Permanently Delete</strong>.</li>
+      </ol>
+      <p>Your account is deactivated immediately and queued for permanent deletion.</p>
+    </div>
+
+    <h2>Method 2 — Request deletion without the app</h2>
+    <div class="method-card">
+      <span class="badge">No app required</span>
+      <h3>✉️ Request by email</h3>
+      <p>If you've uninstalled the app or can't sign in, email us from the address linked to your account:</p>
+      <div class="contact-box">
+        <p>📧 <a href="mailto:privacy@annajyoti.com?subject=Account%20Deletion%20Request">privacy@annajyoti.com</a></p>
+        <p>Subject line: <strong>Account Deletion Request</strong><br>
+        Include: the name/email/phone number registered on your account, and (optionally) your reason for leaving.</p>
+      </div>
+
+      <h3 style="margin-top:28px;">📝 Or use this form</h3>
+      <form class="delete-form" id="delete-form">
+        <input type="text" placeholder="Full name on account" required>
+        <input type="email" placeholder="Registered email address" required>
+        <input type="tel" placeholder="Registered phone number (optional)">
+        <select required>
+          <option value="">Account type</option>
+          <option>Donor</option>
+          <option>Volunteer</option>
+          <option>NGO</option>
+        </select>
+        <textarea rows="3" placeholder="Anything else we should know? (optional)"></textarea>
+        <button type="submit" class="btn btn-orange">Submit Deletion Request</button>
+      </form>
+      <div id="delete-success">✅ Request received. We'll confirm by email and complete deletion within 30 days.</div>
+    </div>
+
+    <h2>What gets deleted</h2>
+    <table>
+      <tr><th>Data</th><th>Outcome</th></tr>
+      <tr><td>Name, email, phone number, password/auth credentials</td><td>Permanently deleted</td></tr>
+      <tr><td>Profile photo</td><td>Permanently deleted</td></tr>
+      <tr><td>Saved locations/addresses</td><td>Permanently deleted</td></tr>
+      <tr><td>In-app chat messages</td><td>Permanently deleted</td></tr>
+      <tr><td>Device tokens (for push notifications)</td><td>Permanently deleted</td></tr>
+    </table>
+
+    <h2>What may be retained (and why)</h2>
+    <table>
+      <tr><th>Data</th><th>Retention reason</th></tr>
+      <tr><td>Aggregated, de-identified impact statistics (e.g. total meals saved)</td><td>These no longer identify you and are kept to preserve platform-wide impact reporting.</td></tr>
+      <tr><td>Transaction/donation records required for NGO audits or legal/tax compliance</td><td>Retained only as long as legally required, then deleted.</td></tr>
+      <tr><td>Records needed to investigate fraud, abuse, or policy violations</td><td>Retained for a limited period to protect the safety of other users.</td></tr>
+    </table>
+
+    <h2>Timeline</h2>
+    <p>Account deactivation is immediate. Full deletion of personal data from our production systems and backups is completed within <strong>30 days</strong> of a verified request. You will receive a confirmation email once deletion is complete.</p>
+
+    <h2>Questions?</h2>
+    <div class="contact-box">
+      <p><strong>AnnaJyoti</strong> — Gorakhpur, Uttar Pradesh, India</p>
+      <p>📧 <a href="mailto:privacy@annajyoti.com">privacy@annajyoti.com</a></p>
+      <p>📞 +91-800-123-4567</p>
+      <p>See our full <a href="privacy-policy.html">Privacy Policy</a> for more on how we handle your data.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>AnnaJyoti</h4><p>Roshni failao, Seva karo</p></div>
+      <div class="footer-col"><h4>Legal</h4><a href="privacy-policy.html">Privacy Policy</a><a href="delete-account.html">Delete Account</a><a href="../contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 AnnaJyoti. Made with ❤️ in India.</div>
+  </footer>
+
+  <script>
+    document.getElementById('delete-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      // No backend wired up yet — replace with your API endpoint or Firebase Function.
+      console.log('Deletion request:', Object.fromEntries(new FormData(e.target)));
+      document.getElementById('delete-success').style.display = 'block';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
