@@ -1,0 +1,5 @@
+[
+  { "id":"ngo-001","name":"Seva Foundation","logo":"🏢","coverImage":"","city":"Mumbai","state":"Maharashtra","verified":true,"rating":4.8,"categories":["Food","Clothes"],"donationsReceived":1200,"about":"Serving meals daily.","accepts":["Cooked Food","Dry Ration"],"operatingHours":"9AM-6PM","lat":19.076,"lng":72.877,"gallery":[],"socials":{"instagram":"","facebook":""} },
+  { "id":"ngo-002","name":"Roshni Trust","logo":"🏢","coverImage":"","city":"Delhi","state":"Delhi","verified":true,"rating":4.5,"categories":["Food"],"donationsReceived":850,"about":"Feeding the hungry.","accepts":["Cooked Food"],"operatingHours":"10AM-5PM","lat":28.704,"lng":77.102,"gallery":[],"socials":{} },
+  { "id":"ngo-003","name":"Gorakhpur Helpers","logo":"🏢","coverImage":"","city":"Gorakhpur","state":"UP","verified":true,"rating":4.9,"categories":["Food","Books"],"donationsReceived":2100,"about":"Community first.","accepts":["Dry Ration","Books"],"operatingHours":"8AM-8PM","lat":26.760,"lng":83.373,"gallery":[],"socials":{} }
+]

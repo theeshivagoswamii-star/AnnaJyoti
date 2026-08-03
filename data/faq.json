@@ -1,0 +1,12 @@
+[
+  { "category":"For Donors","question":"How do I donate?","answer":"Download the app and post your donation." },
+  { "category":"For Donors","question":"What items can I donate?","answer":"Food, clothes, books, furniture, electronics, and more." },
+  { "category":"For NGOs","question":"How do I register?","answer":"Contact us via the NGO form." },
+  { "category":"For NGOs","question":"Is verification free?","answer":"Yes, we verify all NGOs at no cost." },
+  { "category":"For Volunteers","question":"How do I become a volunteer?","answer":"Download the app and sign up as a volunteer." },
+  { "category":"For Volunteers","question":"Do I get a certificate?","answer":"Yes, after completing 10 deliveries." },
+  { "category":"About App","question":"Is the app free?","answer":"Yes, AnnaJyoti is completely free." },
+  { "category":"About App","question":"Where can I download it?","answer":"From the Play Store." },
+  { "category":"General","question":"Where is AnnaJyoti based?","answer":"Gorakhpur, Uttar Pradesh." },
+  { "category":"General","question":"Does AnnaJyoti handle money?","answer":"No, we are a matchmaking platform." }
+]

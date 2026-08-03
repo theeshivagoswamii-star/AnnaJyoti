@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact AnnaJyoti — Get in Touch</title>
+  <meta name="description" content="Contact AnnaJyoti for general inquiries, CSR partnerships, press, or NGO registration. We're here to help.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+  <div id="loading-screen"><div class="loading-content"><span class="loading-icon">🪔</span><span class="loading-text">AnnaJyoti</span></div></div>
+  <header class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand"><span class="brand-icon">🪔</span> AnnaJyoti</a>
+      <nav class="navbar-links" id="navbar-links">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="impact.html">Impact</a>
+        <a href="stories.html">Stories</a><a href="ngos.html">NGOs</a><a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a><a href="download.html" class="btn btn-orange btn-download-nav">Download App</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div id="mobile-drawer" class="mobile-drawer">
+    <button id="drawer-close" aria-label="Close menu">✕</button>
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="impact.html">Impact</a>
+    <a href="stories.html">Stories</a><a href="ngos.html">NGOs</a><a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a><a href="download.html" class="btn btn-orange">Download App</a>
+  </div>
+
+  <main>
+    <section class="contact-hero" data-aos="fade-in">
+      <div class="container">
+        <h1>Get in Touch</h1>
+      </div>
+    </section>
+
+    <section class="contact-cards" data-aos="fade-up">
+      <div class="container">
+        <div class="contact-card-grid">
+          <div class="contact-card">📧 General<br>hello@annajyoti.com</div>
+          <div class="contact-card">🤝 CSR<br>csr@annajyoti.com</div>
+          <div class="contact-card">📰 Press<br>press@annajyoti.com</div>
+          <div class="contact-card">🏢 NGO<br>ngo@annajyoti.com</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-form-section" data-aos="fade-up">
+      <div class="container">
+        <h2>Send a Message</h2>
+        <form id="contact-form">
+          <input type="text" placeholder="Your name" required>
+          <input type="email" placeholder="Email" required>
+          <select id="contact-subject" required>
+            <option value="General">General</option>
+            <option value="NGO">NGO Registration</option>
+            <option value="CSR">CSR Partnership</option>
+            <option value="Press">Press</option>
+            <option value="Other">Other</option>
+          </select>
+          <textarea placeholder="Message" rows="5" required></textarea>
+          <button type="submit" class="btn btn-orange">Submit</button>
+        </form>
+        <div id="contact-success" style="display:none;color:var(--color-success);">✅ Message sent successfully!</div>
+      </div>
+    </section>
+
+    <section class="social-contact" data-aos="fade-up">
+      <div class="container">
+        <h2>Connect with us</h2>
+        <div class="social-links">
+          <a href="#">📷 Instagram</a>
+          <a href="#">🐦 Twitter</a>
+          <a href="#">🔗 LinkedIn</a>
+          <a href="#">📘 Facebook</a>
+          <a href="#">▶️ YouTube</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="office-info" data-aos="fade-up">
+      <div class="container">
+        <p>🏢 Based in Gorakhpur, Serving all of India</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col"><h4>AnnaJyoti</h4><p>Roshni failao, Seva karo</p></div>
+      <div class="footer-col"><h4>Legal</h4><a href="frontend/privacy-policy.html">Privacy Policy</a><a href="frontend/delete-account.html">Delete Account</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 AnnaJyoti. Made with ❤️ in India.</div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
