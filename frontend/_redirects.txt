@@ -1,6 +1,0 @@
-/*  /index.html  200
-# ⚠️ YEH LINE UPDATE KARO AGAR NECESSARY HO ⚠️
-/*    /index.html    200
-
-# API proxy (optional - netlify.toml mein already hai)
-# /api/*  https://annajyoti-1.onrender.com/api/:splat  200
