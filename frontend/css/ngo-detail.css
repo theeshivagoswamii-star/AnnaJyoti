@@ -1,0 +1,8 @@
+.ngo-detail-container { padding: 120px 0 60px; background: var(--color-bg-light); }
+.ngo-detail-card { max-width: 800px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 12px; }
+.ngo-detail-card .cover { width: 100%; height: 200px; background: #ddd; border-radius: 8px; margin-bottom: 20px; }
+.ngo-detail-card .header { display: flex; align-items: center; gap: 20px; }
+.ngo-detail-card .logo { font-size: 4rem; }
+.ngo-detail-card .details { margin: 20px 0; }
+.ngo-detail-card .gallery { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 20px 0; }
+.ngo-detail-card .gallery img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; }

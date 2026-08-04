@@ -1,0 +1,14 @@
+.faq-hero { background: var(--color-primary); color: #fff; padding: 120px 0 60px; text-align: center; }
+.faq-hero h1 { font-size: 3.5rem; }
+
+.filter-tabs { display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0 20px; justify-content: center; }
+.filter-tab { padding: 8px 20px; border: 2px solid var(--color-primary); background: transparent; border-radius: 30px; cursor: pointer; font-weight: 500; transition: 0.2s; }
+.filter-tab.active, .filter-tab:hover { background: var(--color-primary); color: #fff; }
+
+.faq-container { max-width: 800px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid #eee; padding: 12px 0; }
+.faq-question { cursor: pointer; font-weight: 600; font-size: 1.1rem; padding: 10px 0; display: flex; justify-content: space-between; align-items: center; }
+.faq-question::after { content: '+'; font-size: 1.4rem; color: var(--color-secondary); }
+.faq-item.open .faq-question::after { content: '−'; }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 12px; }
+.faq-item.open .faq-answer { max-height: 200px; padding: 12px; }
