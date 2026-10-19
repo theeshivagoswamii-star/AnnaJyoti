@@ -72,5 +72,45 @@
   <script src="js/data-loader.js"></script>
   <script src="js/global.js"></script>
   <script src="js/team.js"></script>
+
+  <!-- Team page overrides: founder name change + blank Core Team / Advisors -->
+  <script>
+    (function () {
+      function walkText(root, fn) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        var nodes = [], n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        nodes.forEach(function (node) {
+          if (node.nodeValue.trim()) {
+            var v = fn(node.nodeValue);
+            if (v !== node.nodeValue) node.nodeValue = v;
+          }
+        });
+      }
+
+      function applyOverrides() {
+        var founder = document.getElementById('founder-section');
+        if (founder) {
+          walkText(founder, function (t) {
+            return t.trim() === 'Vikram Singh' ? 'Shiva Giri' : t;
+          });
+        }
+        ['core-team', 'advisors'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) walkText(el, function () { return ''; });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', applyOverrides);
+      window.addEventListener('load', applyOverrides);
+
+      ['founder-section', 'core-team', 'advisors'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          new MutationObserver(applyOverrides).observe(el, { childList: true, subtree: true });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
