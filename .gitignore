@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+google-services.json
+serviceAccountKey*.json
+
+# Dependencies and builds
+node_modules/
+.next/
+dist/
+build/
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
