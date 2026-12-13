@@ -3,31 +3,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AnnaJyoti</title>
-  <meta name="description" content="AnnaJyoti: Roshni failao, Seva karo. Our new website is on the way.">
+  <title>AnnaJyoti | Roshni failao, Seva karo</title>
+  <meta name="description" content="AnnaJyoti connects people who want to give with verified NGOs that need food, clothes, books and more. Find an NGO near you.">
+  <meta property="og:title" content="AnnaJyoti | Roshni failao, Seva karo">
+  <meta property="og:description" content="Give food, clothes and essentials to verified NGOs near you.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://annajyoti.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/global.css">
-  <style>
-    .placeholder { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: var(--color-bg-light); color: var(--color-text); }
-    .placeholder h1 { font-family: var(--font-heading); color: var(--color-primary); font-size: 2.5rem; margin-bottom: 8px; }
-    .placeholder .tagline { font-size: 1.25rem; margin-bottom: 24px; }
-    .placeholder p { max-width: 480px; margin-bottom: 24px; }
-    .placeholder nav a { margin: 0 10px; color: var(--color-primary); font-weight: 600; }
-  </style>
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <main class="placeholder">
-    <h1>AnnaJyoti</h1>
-    <div class="tagline">Roshni failao, Seva karo</div>
-    <p>Hamari nayi website jald aa rahi hai.</p>
-    <nav>
-      <a href="contact.html">Contact</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="delete-account.html">Delete Account</a>
-      <a href="child-safety-standards.html">Child Safety</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Anna<span>Jyoti</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="ngos.html">NGOs</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn-orange" id="app-link" href="#">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Roshni failao, Seva karo</div>
+        <h1>Give where it is needed most.</h1>
+        <p>AnnaJyoti connects people who want to give with verified NGOs that need food, clothes, books and everyday essentials. Find an NGO near you and help in minutes.</p>
+        <div class="hero-actions">
+          <a class="btn btn-orange btn-large" href="ngos.html">Find an NGO</a>
+          <a class="btn btn-outline-white btn-large" href="#how">How it works</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>Three simple steps from wanting to help to actually helping.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3>Find a verified NGO</h3>
+            <p>Browse NGOs by city and cause. Every NGO listed here is checked by our team before it appears.</p>
+          </div>
+          <div class="step">
+            <h3>Choose what to give</h3>
+            <p>See what each NGO accepts, such as cooked food, dry ration, clothes or books, so your donation is actually useful.</p>
+          </div>
+          <div class="step">
+            <h3>Hand it over</h3>
+            <p>Use the AnnaJyoti app to coordinate with the NGO and make sure your help reaches people.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="featured" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2>NGOs on AnnaJyoti</h2>
+          <p>A few of the verified NGOs you can help today.</p>
+        </div>
+        <div class="grid" id="featured-grid"></div>
+        <div class="load-more"><a class="btn btn-orange-outline" href="ngos.html">See all NGOs</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Run an NGO?</h2>
+            <p>List your organisation on AnnaJyoti and let donors near you find you. Listing is free. Send us your registration details and we will get you verified.</p>
+          </div>
+          <a class="btn btn-orange btn-large" id="ngo-apply" href="#">List your NGO</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div>
+          <strong style="color:#fff;font-family:var(--font-heading);font-size:1.2rem;">AnnaJyoti</strong>
+          <div>Roshni failao, Seva karo.</div>
+        </div>
+        <nav aria-label="Footer">
+          <a href="ngos.html">NGOs</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="delete-account.html">Delete Account</a>
+          <a href="child-safety-standards.html">Child Safety</a>
+        </nav>
+      </div>
+      <small>&copy; <span id="year">2026</span> AnnaJyoti. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
