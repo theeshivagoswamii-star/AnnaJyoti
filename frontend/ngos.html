@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find an NGO | AnnaJyoti</title>
+  <meta name="description" content="Browse verified NGOs on AnnaJyoti by city and cause: food, clothes, books and more.">
+  <link rel="canonical" href="https://annajyoti.com/ngos.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Anna<span>Jyoti</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="ngos.html" aria-current="page">NGOs</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn-orange" id="app-link" href="#">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-bottom:24px;">
+      <div class="container">
+        <div class="section-head">
+          <h1 style="font-size:clamp(1.9rem,4.5vw,2.7rem);color:var(--color-primary);margin-bottom:10px;">Find an NGO</h1>
+          <p>Every NGO listed here has been verified by the AnnaJyoti team.</p>
+        </div>
+
+        <form class="toolbar" id="toolbar" role="search" onsubmit="return false;">
+          <div>
+            <label for="search-input">Search by name or city</label>
+            <input type="search" id="search-input" placeholder="e.g. Gorakhpur" autocomplete="off" maxlength="60">
+          </div>
+          <div>
+            <label for="city-filter">City</label>
+            <select id="city-filter"><option value="">All cities</option></select>
+          </div>
+          <div>
+            <label for="category-filter">Cause</label>
+            <select id="category-filter"><option value="">All causes</option></select>
+          </div>
+        </form>
+
+        <div class="result-count" id="result-count" aria-live="polite"></div>
+        <div class="grid" id="ngos-grid"></div>
+        <div id="state"></div>
+        <div class="load-more"><button type="button" class="btn btn-orange-outline" id="load-more" hidden>Load more</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div>
+          <strong style="color:#fff;font-family:var(--font-heading);font-size:1.2rem;">AnnaJyoti</strong>
+          <div>Roshni failao, Seva karo.</div>
+        </div>
+        <nav aria-label="Footer">
+          <a href="ngos.html">NGOs</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="delete-account.html">Delete Account</a>
+          <a href="child-safety-standards.html">Child Safety</a>
+        </nav>
+      </div>
+      <small>&copy; <span id="year">2026</span> AnnaJyoti. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ngos.js"></script>
+</body>
+</html>

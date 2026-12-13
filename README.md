@@ -2,21 +2,41 @@
 
 *Roshni failao, Seva karo.*
 
-Ye repo abhi **fresh start** par hai. Purana website code aur Android app ka pointer hata diya gaya hai (git history mein sab safe hai, `main` branch par purana code dekh sakte ho).
+Public website with an NGO directory. Plain HTML, CSS and JavaScript (no build step), backed by Supabase.
 
-## Abhi kya hai
+## What is here
 
-| Path | Kyu rakha hai |
+| Path | What it is |
 | --- | --- |
-| `frontend/privacy-policy.html` | Play Store par privacy policy link, live rehna chahiye |
-| `frontend/delete-account.html` | Play Store ke liye account deletion page |
-| `frontend/child-safety-standards.html` | Child safety standards page |
-| `frontend/index.html`, `frontend/contact.html` | Chhote placeholder pages, taaki upar ke pages ke links toot na jayein |
-| `frontend/css/global.css` | Policy pages ki styling |
-| `frontend/robots.txt`, `frontend/sitemap.xml` | Search engines ke liye |
+| `frontend/index.html` | Home page |
+| `frontend/ngos.html` | NGO directory with search, city and cause filters |
+| `frontend/ngo.html` | NGO profile page (`ngo.html?slug=...`) |
+| `frontend/contact.html` | Contact emails |
+| `frontend/privacy-policy.html`, `delete-account.html`, `child-safety-standards.html` | Play Store policy pages. Keep these URLs live. |
+| `frontend/js/config.js` | Supabase URL and public anon key (you fill this in) |
+| `frontend/js/api.js` | Read-only Supabase client and safe rendering helpers |
+| `supabase/schema.sql` | Database tables and Row Level Security rules |
 
-## Aage
+Until Supabase is configured, the directory page shows "coming soon". No demo NGOs are ever shown as verified.
 
-- Android app abhi is repo mein nahi hai.
-- Naya system (backend, website, admin) yahin banega. Structure aur tech stack final hone par is README mein jodenge.
-- Secrets (`.env` files, API keys) kabhi commit nahi karne, `.gitignore` mein block hain.
+## Set up Supabase (about 10 minutes, free plan is enough to start)
+
+1. Create an account at supabase.com and click **New project**. Pick a region close to your users (for India, Mumbai if offered) and save the database password somewhere safe.
+2. Open **SQL Editor > New query**, paste the whole of `supabase/schema.sql`, and click **Run**.
+3. Open **Project Settings > API**. Copy the **Project URL** and the **anon public** key.
+4. Paste them into `frontend/js/config.js` as `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+5. Add your first real NGO in **Table Editor > ngos**. Set `status` to `verified` for it to appear on the site.
+
+Important:
+
+- The **anon** key is safe to put in the website, because the database only lets visitors read verified NGOs.
+- Never put the **service_role** key in this repo or in `config.js`.
+- Private NGO details (registration number, email, phone) go in the `ngo_private` table, which the public API cannot read.
+
+## Local preview
+
+From the `frontend` folder run `python3 -m http.server 8000` and open http://localhost:8000.
+
+## Next
+
+Seva Mandal, campaigns, payments and the admin panel are planned in the architecture doc and will be added in later phases, after the foundation is registered.
