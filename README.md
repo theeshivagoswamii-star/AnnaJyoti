@@ -17,14 +17,14 @@ Public website with an NGO directory. Plain HTML, CSS and JavaScript (no build s
 | `frontend/privacy-policy.html`, `delete-account.html`, `child-safety-standards.html` | Play Store policy pages. Keep these URLs live. |
 | `frontend/js/config.js` | Supabase URL and public anon key (you fill this in) |
 | `frontend/js/api.js` | Read-only Supabase client and safe rendering helpers |
-| `supabase/schema.sql` | Database tables and Row Level Security rules |
+| `supabase/migrations/20261214000000_init.sql` | Database tables and Row Level Security rules |
 
 Until Supabase is configured, the directory page shows "coming soon". No demo NGOs are ever shown as verified.
 
 ## Set up Supabase (about 10 minutes, free plan is enough to start)
 
 1. Create an account at supabase.com and click **New project**. Pick a region close to your users (for India, Mumbai if offered) and save the database password somewhere safe.
-2. Open **SQL Editor > New query**, paste the whole of `supabase/schema.sql`, and click **Run**.
+2. Open **SQL Editor > New query**, paste the whole of `supabase/migrations/20261214000000_init.sql`, and click **Run**.
 3. Open **Project Settings > API**. Copy the **Project URL** and the **anon public** key.
 4. Paste them into `frontend/js/config.js` as `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
 5. Volunteer form entries appear in **Table Editor > volunteer_applications**. The form has no rate limit; add a CAPTCHA if spam appears.

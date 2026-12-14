@@ -1,5 +1,5 @@
 -- AnnaJyoti: NGO directory schema (phase 1)
--- Run this once in Supabase: SQL Editor > New query > paste > Run.
+-- Applied by the Supabase GitHub integration, or paste into SQL Editor and Run.
 --
 -- Design rules:
 --   * Visitors (anon) can read ONLY verified NGOs, and only public columns.
