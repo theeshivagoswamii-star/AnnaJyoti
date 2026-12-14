@@ -5,28 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact | AnnaJyoti</title>
   <meta name="description" content="Contact AnnaJyoti by email.">
+  <link rel="canonical" href="https://annajyoti.com/contact.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/global.css">
-  <style>
-    .contact { max-width: 640px; margin: 0 auto; padding: 64px 24px; color: var(--color-text); }
-    .contact h1 { font-family: var(--font-heading); color: var(--color-primary); margin-bottom: 16px; }
-    .contact ul { list-style: none; margin: 24px 0; }
-    .contact li { margin-bottom: 12px; }
-    .contact a { color: var(--color-primary); font-weight: 600; }
-  </style>
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <main class="contact">
-    <h1>Contact</h1>
-    <p>Hamse email par sampark karein.</p>
-    <ul>
-      <li>General: <a href="mailto:hello@annajyoti.com">hello@annajyoti.com</a></li>
-      <li>Privacy aur account deletion: <a href="mailto:privacy@annajyoti.com">privacy@annajyoti.com</a></li>
-      <li>Child safety: <a href="mailto:safety@annajyoti.app">safety@annajyoti.app</a></li>
-    </ul>
-    <p><a href="index.html">Home</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="delete-account.html">Delete Account</a></p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Anna<span>Jyoti</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="seva-mandal.html">Seva Mandal</a>
+        <a href="ngos.html">NGOs</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a class="btn btn-orange" href="join.html">Sevak bano</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-small">
+      <div class="container">
+        <div class="eyebrow">Contact</div>
+        <h1>Hamse sampark karein.</h1>
+        <p>Write to us by email.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Email</h2>
+        </div>
+        <ul class="list">
+          <li>General: <a href="mailto:hello@annajyoti.com">hello@annajyoti.com</a></li>
+          <li>Add your organisation: <a href="mailto:hello@annajyoti.com?subject=List%20our%20NGO%20on%20AnnaJyoti">send your details</a></li>
+          <li>Privacy and account deletion: <a href="mailto:privacy@annajyoti.com">privacy@annajyoti.com</a></li>
+          <li>Child safety and conduct concerns: <a href="mailto:safety@annajyoti.app">safety@annajyoti.app</a></li>
+        </ul>
+      </div>
+    </section>
+
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div>
+          <strong class="footer-brand">AnnaJyoti</strong>
+          <div>Roshni failao, Seva karo.</div>
+        </div>
+        <nav aria-label="Footer">
+          <a href="about.html">About</a>
+          <a href="seva-mandal.html">Seva Mandal</a>
+          <a href="code-of-conduct.html">Code of Conduct</a>
+          <a href="ngos.html">NGOs</a>
+          <a href="join.html">Sevak bano</a>
+          <a href="contact.html">Contact</a>
+          <a id="app-link" href="https://play.google.com/store/apps/details?id=com.annajyoti.app">Get the app</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="delete-account.html">Delete Account</a>
+          <a href="child-safety-standards.html">Child Safety</a>
+        </nav>
+      </div>
+      <small>&copy; <span id="year">2026</span> AnnaJyoti. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/layout.js"></script>
 </body>
 </html>

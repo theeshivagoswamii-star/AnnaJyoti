@@ -83,3 +83,28 @@ revoke all                                on public.ngo_private from anon, authe
 -- values ('example-ngo', 'Example NGO', 'Gorakhpur', 'Uttar Pradesh',
 --         'Short description of the real work this NGO does.',
 --         '{Food}', '{"Cooked Food"}', 'verified', now());
+
+-- Volunteer interest form (Seva Mandal). Visitors can only INSERT; nobody can
+-- read, change or delete rows through the public API. Read them in the dashboard.
+create table if not exists public.volunteer_applications (
+  id         uuid primary key default gen_random_uuid(),
+  full_name  text not null check (char_length(full_name) between 2 and 80),
+  phone      text not null check (phone ~ '^[6-9][0-9]{9}$'),
+  city       text not null check (char_length(city) between 2 and 80),
+  interest   text check (char_length(interest) <= 60),
+  is_adult   boolean not null check (is_adult),
+  consent    boolean not null check (consent),
+  created_at timestamptz not null default now()
+);
+
+alter table public.volunteer_applications enable row level security;
+
+revoke all on public.volunteer_applications from anon, authenticated;
+grant insert (full_name, phone, city, interest, is_adult, consent)
+  on public.volunteer_applications to anon, authenticated;
+
+drop policy if exists "Public can apply" on public.volunteer_applications;
+create policy "Public can apply"
+  on public.volunteer_applications for insert
+  to anon, authenticated
+  with check (is_adult and consent);
