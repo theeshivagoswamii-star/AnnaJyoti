@@ -6,5 +6,5 @@ window.ANNAJYOTI_CONFIG = {
   SUPABASE_URL: "",       // e.g. https://abcdxyz.supabase.co
   SUPABASE_ANON_KEY: "",  // Project Settings > API > anon public
   PLAY_STORE_URL: "https://play.google.com/store/apps/details?id=com.annajyoti.app",
-  CONTACT_EMAIL: "hello@annajyoti.com"
+  CONTACT_EMAIL: "support.annajyoti@gmail.com"
 };
